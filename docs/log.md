@@ -4,6 +4,23 @@ Registro cronologico append-only delle attività di Ingest, Query e Lint della w
 
 ---
 
+## [2026-08-13] adr | Proposta ADR-0022 - Cronista osservatore grounded
+- Diagnosticata una cronaca falsa generata dal solo evento `WorldInitialized`: il modello ha trasformato risorse e affordance configurate in azioni mai avvenute e ha parlato in prima persona.
+- Confermato che il log canonico contiene esclusivamente l'inizializzazione e non è stato modificato dalla narrazione derivata.
+- Proposto un contratto event-first con skip del bootstrap, cursore derivato indipendente, voce fuori campo in terza persona e gate deterministici evento-azione.
+- L'implementazione attende approvazione umana esplicita secondo la direttiva ADR del progetto.
+
+## [2026-08-13] adr | Approvazione ADR-0022 - Cronista osservatore grounded
+- Giovanni Fiore ha approvato esplicitamente il contratto event-first e non interattivo del Cronista.
+- Autorizzati test, modifica del read model derivato, rigenerazione della falsa cronaca e verifica live senza alterare il log canonico.
+
+## [2026-08-13] implementation | ADR-0022 - Cronista fuori campo event-first
+- Separati eventi tecnici ed eventi narrabili: bootstrap, configurazione e plumbing delle azioni avanzano un cursore derivato indipendente senza invocare il modello.
+- Rimosso il catalogo globale del mondo dal prompt; ogni input contiene soltanto fatti, attori ed entità riferiti dagli eventi realmente accaduti nel batch.
+- Aggiunti gate deterministici contro prima persona, auto-riferimento del Cronista, assenze inventate, entità sociali inesistenti, stati soggettivi privi di fonte e azioni incompatibili con gli eventi citati.
+- Rigenerato il read model reale spostando nel Cestino la cronaca falsa; `data/newland.db` conserva come unico evento lo stesso `WorldInitialized` con event ID invariato.
+- Verificato live il mondo vergine: zero entry, zero inferenze del Cronista e backlog zero.
+
 ## [2026-08-13] ingest | Brainstorming 11 - Attenzione cognitiva selettiva
 - Acquisita la distinzione fra memoria totale, memoria attiva, percezione e contesto d'inferenza.
 - Formalizzato il principio del minimo contesto sufficiente con espansione per incertezza, conflitto, rischio o conseguenze importanti.

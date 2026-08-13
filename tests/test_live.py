@@ -3,6 +3,7 @@ from __future__ import annotations
 import json
 import tempfile
 import threading
+import time
 import unittest
 import urllib.request
 from pathlib import Path
@@ -62,7 +63,11 @@ def valid_dashscope_response() -> dict[str, object]:
 
 
 class GeneratedTestChronicler:
+    def __init__(self) -> None:
+        self.calls = 0
+
     def narrate(self, context: ChronicleContext) -> ChronicleEntry:
+        self.calls += 1
         first = context.events[0]
         last = context.events[-1]
         assert first.sequence is not None
@@ -83,6 +88,51 @@ class GeneratedTestChronicler:
 
 
 class LiveSupervisorTests(unittest.TestCase):
+    def test_empty_world_health_has_no_chronicle_entry_call_or_backlog(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            static_directory = root / "dist"
+            static_directory.mkdir()
+            (static_directory / "index.html").write_text(
+                "<!doctype html><title>Newland live</title>", encoding="utf-8"
+            )
+            chronicler = GeneratedTestChronicler()
+            supervisor = LiveSupervisor(
+                root / "newland.db",
+                static_directory=static_directory,
+                port=0,
+                poll_interval=0.01,
+                cognition=ScriptedTestCognition(),
+                chronicler=chronicler,
+            )
+            try:
+                supervisor.start()
+                deadline = time.monotonic() + 2
+                while time.monotonic() < deadline:
+                    health = supervisor.health()
+                    progress = health["chronicle_progress"]
+                    if (
+                        progress["canonical_sequence"] > 0
+                        and progress["backlog_events"] == 0
+                    ):
+                        break
+                    time.sleep(0.01)
+                else:
+                    self.fail("empty-world chronicle did not consume technical events")
+                address = supervisor.address
+                assert address is not None
+                with urllib.request.urlopen(
+                    f"http://{address[0]}:{address[1]}/api/chronicle?after_sequence=0"
+                ) as response:
+                    chronicle = json.loads(response.read().decode("utf-8"))
+            finally:
+                supervisor.shutdown()
+
+            self.assertEqual(0, chronicler.calls)
+            self.assertEqual(0, health["chronicle_entries"])
+            self.assertEqual(0, health["inference"]["completed_chronicle_jobs"])
+            self.assertEqual([], chronicle["entries"])
+
     def test_supervises_agent_chronicle_observer_and_static_ui(self) -> None:
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)

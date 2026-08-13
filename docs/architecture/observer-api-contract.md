@@ -87,8 +87,12 @@ Restituisce voci generate del Cronista da un archivio derivato separato. Ogni vo
 - [CHR-001] Una voce non è un evento del mondo e non compare nelle percezioni dei Newlander.
 - [CHR-002] L'assenza o il fallimento del Cronista non rallenta e non modifica la simulazione.
 - [CHR-003] Il testo viene prodotto in tempo reale da un modello generativo; il frontend non usa template narrativi.
-- [CHR-004] Ogni passaggio richiede provenienza verso eventi canonici del batch e supera una revisione generativa di aderenza prima della persistenza.
+- [CHR-004] Ogni passaggio richiede provenienza verso eventi canonici narrabili del batch e supera gate deterministici di prospettiva e compatibilità evento-azione prima della revisione generativa.
 - [CHR-005] L'archivio predefinito è `data/newland.chronicle.db`, distinto da `data/newland.db`.
+- [CHR-006] Il Cronista è una voce fuori campo in terza persona: non possiede agent ID, corpo, inventario, bisogni, memoria diegetica o capacità di interagire con Newland.
+- [CHR-007] Eventi tecnici come `WorldInitialized` avanzano il cursore derivato ma non producono prosa né inferenze; configurazioni e affordance non sono fatti accaduti.
+- [CHR-008] Il generatore riceve soltanto fatti ed entità riferiti dagli eventi narrabili, mai l'intero catalogo globale del mondo come materiale narrativo.
+- [CHR-009] `chronicle_progress` è indipendente dalle entry: un mondo vergine può avere backlog zero e diario vuoto.
 
 ### `GET /api/chronicle-stream?after_sequence=N`
 

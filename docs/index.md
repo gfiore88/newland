@@ -77,6 +77,7 @@
 - [adr-0019-live-cloud-cognition-with-persistent-budget.md](adr/adr-0019-live-cloud-cognition-with-persistent-budget.md) - *ADR-0019 accettato: cognition Alibaba live con opt-in, budget persistente e continuità soltanto generativa.*
 - [adr-0020-external-cognition-prompt-registry-and-autonomous-annealing.md](adr/adr-0020-external-cognition-prompt-registry-and-autonomous-annealing.md) - *ADR-0020 accettato: prompt registry esterno, evidenze persistenti e annealing autonomo limitato con rollback.*
 - [adr-0021-selective-cognitive-attention-and-progressive-deliberation.md](adr/adr-0021-selective-cognitive-attention-and-progressive-deliberation.md) - *ADR-0021 accettato: working set attentivo minimo, recupero progressivo e richiesta generativa di contesto.*
+- [adr-0022-grounded-non-interactive-silent-chronicler.md](adr/adr-0022-grounded-non-interactive-silent-chronicler.md) - *ADR-0022 accettato: Cronista fuori campo, event-first, senza agency e con grounding deterministico.*
 
 ---
 

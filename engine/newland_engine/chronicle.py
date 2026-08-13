@@ -14,8 +14,169 @@ from uuid import uuid4
 
 from .event_store import EventStore
 from .models import EventEnvelope
-from .projections import event_projection, world_projection
+from .projections import world_projection
 from .world import replay
+
+
+_NON_NARRATABLE_EVENT_TYPES = frozenset(
+    {
+        "WorldInitialized",
+        "TerritoryConfigured",
+        "TerritoryActivitiesConfigured",
+        "ResonanceNodesConfigured",
+        "AgentRegistered",
+        "ActionProposed",
+        "ActionAccepted",
+        "ActionStarted",
+        "ActionCompleted",
+        "AttentionScheduled",
+        "CognitionDeferred",
+    }
+)
+_FIRST_PERSON_PATTERN = re.compile(
+    r"\b(?:io|me|mi|mio|mia|miei|mie|noi|nostro|nostra|nostri|nostre|"
+    r"ho|abbiamo|siamo|vedo|vediamo|osservo|osserviamo|sento|sentiamo|"
+    r"prendo|prendiamo|porto|portiamo|raccolgo|raccogliamo|mangio|mangiamo|"
+    r"bevo|beviamo|condivido|condividiamo|ricordo|ricordiamo|noto|notiamo|"
+    r"cammino|camminiamo|vado|andiamo|parlo|parliamo|ascolto|ascoltiamo)\b",
+    flags=re.IGNORECASE,
+)
+_NARRATOR_SELF_REFERENCE_PATTERN = re.compile(
+    r"\b(?:il\s+cronista|la\s+voce\s+narrante)\b", flags=re.IGNORECASE
+)
+_NON_PRESENT_ACTION_PATTERN = re.compile(
+    r"\b(?:(?:ha|hanno)\s+(?:raccolto|preso|portato|bevuto|mangiato|"
+    r"consumato|condiviso|offerto|raggiunto|camminato|detto|parlato|"
+    r"risposto|riposato|osservato|ascoltato|esaminato|esplorato)|"
+    r"(?:è|sono)\s+(?:arrivat[oaie]|spostat[oaie])|"
+    r"raccolse|raccolsero|prese|presero|portò|portarono|arrivò|arrivarono|"
+    r"giunse|giunsero|camminò|camminarono|disse|dissero|parlò|parlarono|"
+    r"riposò|riposarono|osservò|osservarono|raccoglierà|raccoglieranno|"
+    r"prenderà|prenderanno|porterà|porteranno|berrà|berranno|mangerà|"
+    r"mangeranno|arriverà|arriveranno|andrà|andranno|parlerà|parleranno)\b",
+    flags=re.IGNORECASE,
+)
+_SOCIAL_ENTITY_PATTERN = re.compile(
+    r"\b(?:famigli[ae]|madre|madri|padre|padri|figli[oaie]?|fratell[oaie]?|"
+    r"sorell[ae]|coniug[ei]|marito|moglie)\b",
+    flags=re.IGNORECASE,
+)
+_SUBJECTIVE_STATE_PATTERN = re.compile(
+    r"\b(?:sente|sentono|prova|provano|soddisfatt[oaie]|felic[ei]|trist[ei]|"
+    r"angosciat[oaie]|preoccupat[oaie]|peso\s+sul\s+cuore)\b",
+    flags=re.IGNORECASE,
+)
+_SUBJECTIVE_EVENT_TYPES = frozenset(
+    {
+        "AffectUpdated",
+        "PrivateThoughtRecorded",
+        "ReflectionCreated",
+        "MemoryEncoded",
+        "TransitionRemembered",
+        "AnamnesisFragmentRevised",
+    }
+)
+_EXPLICIT_FACT_PATTERNS: tuple[re.Pattern[str], ...] = (
+    re.compile(
+        r"\b(?:cesta|cestino|secchio|borraccia|sacco|sacchetto|carretto)\b",
+        flags=re.IGNORECASE,
+    ),
+    re.compile(
+        r"\b(?:acqua|sorgente|fiume|ruscello)\b[^.!?]{0,60}"
+        r"\b(?:scorre|gorgoglia|mormora|limpid[oa]|torbid[oa])\b",
+        flags=re.IGNORECASE,
+    ),
+    re.compile(
+        r"\b(?:terreno|terra|campo)\b[^.!?]{0,60}"
+        r"\b(?:arid[oa]|secc[oa]|fertil[ei]|umid[oa])\b",
+        flags=re.IGNORECASE,
+    ),
+    re.compile(
+        r"\b(?:bosco|foresta|villaggio|cittadina|edifici?)\b[^.!?]{0,60}"
+        r"\b(?:silenzio|silenzios[oaie]|quiet[oa]|desert[oa])\b",
+        flags=re.IGNORECASE,
+    ),
+)
+_ACTION_CLAIM_RULES: tuple[tuple[re.Pattern[str], frozenset[str], str], ...] = (
+    (
+        re.compile(
+            r"\b(?:raccoglie|raccolgono|raccolse|raccolsero|prende|prendono|"
+            r"prese|presero|ha\s+preso|hanno\s+preso)\b",
+            flags=re.IGNORECASE,
+        ),
+        frozenset({"ResourceGathered"}),
+        "ResourceGathered",
+    ),
+    (
+        re.compile(
+            r"\b(?:porta|portano|portò|portarono|ha\s+portato|hanno\s+portato)\b"
+            r"[^.!?]{0,80}\b(?:acqua|bacche|legna|risors[ae])\b",
+            flags=re.IGNORECASE,
+        ),
+        frozenset({"ResourceGathered", "CooperationPerformed"}),
+        "ResourceGathered or CooperationPerformed",
+    ),
+    (
+        re.compile(
+            r"\b(?:beve|bevono|mangia|mangiano|consuma|consumano|si\s+disseta|"
+            r"si\s+sfama|ha\s+bevuto|ha\s+mangiato|ha\s+consumato)\b",
+            flags=re.IGNORECASE,
+        ),
+        frozenset({"ResourceConsumed"}),
+        "ResourceConsumed",
+    ),
+    (
+        re.compile(
+            r"\b(?:condivide|condividono|offre|offrono|ha\s+condiviso|"
+            r"hanno\s+condiviso)\b",
+            flags=re.IGNORECASE,
+        ),
+        frozenset({"CooperationPerformed", "HelpOffered"}),
+        "CooperationPerformed or HelpOffered",
+    ),
+    (
+        re.compile(
+            r"\b(?:arriva|arrivano|giunge|giungono|è\s+arrivato|sono\s+arrivati)\b",
+            flags=re.IGNORECASE,
+        ),
+        frozenset({"AgentArrived"}),
+        "AgentArrived",
+    ),
+    (
+        re.compile(
+            r"\b(?:si\s+sposta|si\s+spostano|cammina|camminano|raggiunge|"
+            r"raggiungono|va|vanno)\b",
+            flags=re.IGNORECASE,
+        ),
+        frozenset({"AgentMoved"}),
+        "AgentMoved",
+    ),
+    (
+        re.compile(
+            r"\b(?:dice|dicono|parla|parlano|chiede|chiedono|risponde|"
+            r"rispondono|pronuncia|pronunciano)\b",
+            flags=re.IGNORECASE,
+        ),
+        frozenset(
+            {"SpeechUttered", "CooperationResponded", "DisputeResponded"}
+        ),
+        "SpeechUttered, CooperationResponded or DisputeResponded",
+    ),
+    (
+        re.compile(r"\b(?:riposa|riposano|si\s+riposa|si\s+riposano)\b", re.I),
+        frozenset({"AgentRested"}),
+        "AgentRested",
+    ),
+    (
+        re.compile(
+            r"\b(?:osserva|osservano|ascolta|ascoltano|esamina|esaminano|"
+            r"esplora|esplorano)\b",
+            flags=re.IGNORECASE,
+        ),
+        frozenset({"ActivityPerformed"}),
+        "ActivityPerformed",
+    ),
+)
 
 
 @dataclass(frozen=True, slots=True)
@@ -31,7 +192,7 @@ class ChronicleEntry:
     model: str
     inference_id: str
     attempts: int
-    prompt_version: str = "silent-chronicler-v2"
+    prompt_version: str = "silent-chronicler-v3"
     entry_id: str = field(default_factory=lambda: str(uuid4()))
     created_at: str = field(default_factory=lambda: datetime.now(UTC).isoformat())
     sequence: int | None = None
@@ -102,6 +263,18 @@ class ChronicleStore:
             );
             CREATE INDEX IF NOT EXISTS idx_chronicle_through_sequence
                 ON chronicle_entries(through_sequence, sequence);
+            CREATE TABLE IF NOT EXISTS chronicle_progress (
+                singleton INTEGER PRIMARY KEY CHECK (singleton = 1),
+                through_sequence INTEGER NOT NULL CHECK (through_sequence >= 0)
+            );
+            INSERT OR IGNORE INTO chronicle_progress (singleton, through_sequence)
+            VALUES (1, 0);
+            UPDATE chronicle_progress
+            SET through_sequence = MAX(
+                through_sequence,
+                (SELECT COALESCE(MAX(through_sequence), 0) FROM chronicle_entries)
+            )
+            WHERE singleton = 1;
             """
         )
         self.connection.commit()
@@ -133,7 +306,14 @@ class ChronicleStore:
                     entry.created_at,
                 ),
             )
+            self._advance_source_sequence(entry.through_sequence)
         return replace(entry, sequence=cursor.lastrowid)
+
+    def advance_source_sequence(self, through_sequence: int) -> None:
+        if through_sequence < 0:
+            raise ValueError("chronicle source sequence must be non-negative")
+        with self.connection:
+            self._advance_source_sequence(through_sequence)
 
     def entries(self, *, after_sequence: int = 0) -> list[ChronicleEntry]:
         rows = self.connection.execute(
@@ -143,10 +323,26 @@ class ChronicleStore:
         return [self._row_to_entry(row) for row in rows]
 
     def last_source_sequence(self) -> int:
-        row = self.connection.execute(
-            "SELECT COALESCE(MAX(through_sequence), 0) AS sequence FROM chronicle_entries"
-        ).fetchone()
+        try:
+            row = self.connection.execute(
+                "SELECT through_sequence AS sequence FROM chronicle_progress "
+                "WHERE singleton = 1"
+            ).fetchone()
+        except sqlite3.OperationalError:
+            row = None
+        if row is None:
+            row = self.connection.execute(
+                "SELECT COALESCE(MAX(through_sequence), 0) AS sequence "
+                "FROM chronicle_entries"
+            ).fetchone()
         return int(row["sequence"])
+
+    def _advance_source_sequence(self, through_sequence: int) -> None:
+        self.connection.execute(
+            "UPDATE chronicle_progress "
+            "SET through_sequence = MAX(through_sequence, ?) WHERE singleton = 1",
+            (through_sequence,),
+        )
 
     def close(self) -> None:
         self.connection.close()
@@ -217,8 +413,10 @@ class OllamaChronicler:
                 "role": "user",
                 "content": json.dumps(
                     {
-                        "world": context.world,
-                        "events": [event_projection(event) for event in context.events],
+                        "events": [
+                            narrative_event_projection(event, context.world)
+                            for event in context.events
+                        ],
                     },
                     ensure_ascii=False,
                 ),
@@ -231,9 +429,12 @@ class OllamaChronicler:
                 content = self._request(
                     messages,
                     schema=self._schema(),
-                    temperature=0.82,
+                    temperature=0.45,
                 )
                 parsed = json.loads(content)
+                self._validate_passage_claims(
+                    str(parsed["title"]), list(context.events)
+                )
                 passages = tuple(parsed["passages"])
                 passage_sources: set[str] = set()
                 prose_parts: list[str] = []
@@ -324,7 +525,10 @@ class OllamaChronicler:
                 "role": "user",
                 "content": json.dumps(
                     {
-                        "events": [event_projection(event) for event in context.events],
+                        "events": [
+                            narrative_event_projection(event, context.world)
+                            for event in context.events
+                        ],
                         "draft": {"title": title, "passages": passages},
                     },
                     ensure_ascii=False,
@@ -384,26 +588,39 @@ class OllamaChronicler:
     @staticmethod
     def _system_prompt() -> str:
         return (
-            "Sei il Cronista Silenzioso di Newland: una voce extradiegetica in terza persona, "
-            "mai un abitante e mai un decisore. Scrivi in italiano una breve voce di diario "
-            "sobria, concreta, rurale e malinconica. Puoi narrare esclusivamente fatti contenuti "
-            "negli eventi forniti; non inventare azioni, parole, sentimenti, intenzioni, luoghi, "
-            "cause o significati. Distingui un fatto materiale da un'esperienza privata registrata: "
-            "non trasformare una percezione soggettiva in verità del mondo. Non predire il futuro "
-            "e non suggerire comportamenti. L'elenco non è una storia completa: non affermare che "
-            "qualcosa non sia accaduto soltanto perché non compare negli eventi. La sezione world "
-            "serve a risolvere nomi e stato, non autorizza ipotesi. Dividi la voce in brevi passaggi; "
+            "Sei il Cronista Silenzioso di Newland: una voce fuori campo extradiegetica "
+            "in terza persona. Non possiedi un corpo, un inventario, bisogni o capacità "
+            "d'azione; non sei mai un abitante, un testimone diegetico o un decisore. "
+            "Osserva l'accadere corrente e scrivi al presente narrativo in italiano. "
+            "Usa forme come «arriva» e «raccoglie»; non usare passato prossimo, passato "
+            "remoto o futuro. Scrivi una breve voce di diario "
+            "sobria, concreta, rurale e malinconica. Puoi narrare esclusivamente fatti "
+            "contenuti negli eventi forniti; non inventare azioni, parole, sentimenti, "
+            "intenzioni, luoghi, cause o significati. Distingui un fatto materiale da "
+            "un'esperienza privata registrata: non trasformare una percezione soggettiva "
+            "in verità del mondo. Non predire il futuro e non suggerire comportamenti. "
+            "L'elenco non è una storia completa: non affermare che "
+            "qualcosa non sia accaduto soltanto perché non compare negli eventi. Gli eventi "
+            "contengono già tutti i nomi e le entità accessibili: non ampliare il cast o "
+            "il mondo. Dividi la voce in brevi passaggi; "
             "Evita frasi grammaticalmente negative, salvo quando un evento citato registra "
             "esplicitamente un rifiuto o un diniego. "
-            "per ogni passaggio cita tutti e soli gli event_id che sostengono ogni sua affermazione. "
+            "per ogni passaggio cita tutti e soli gli event_id che sostengono ogni sua "
+            "affermazione. "
             "Prima di rispondere, elimina autonomamente qualsiasi frase non sostenuta. "
             "Restituisci soltanto il JSON richiesto."
         )
 
     @staticmethod
     def _validate_passage_claims(text: str, cited_events: list[EventEnvelope]) -> None:
+        OllamaChronicler._validate_offscreen_voice(text)
+        if _NON_PRESENT_ACTION_PATTERN.search(text):
+            raise ValueError(
+                "tempo non valido: usa il presente indicativo, per esempio «arriva» "
+                "o «raccoglie», e non forme come «ha raccolto» o «raccoglierà»"
+            )
         contains_negation = re.search(
-            r"\b(non|nessun[oaie]?|senza|mai|ignot[oaie]?)\b",
+            r"\b(non|nessun[oaie]?|senza|mai|ignot[oaie]?|assenza|mancanza)\b",
             text,
             flags=re.IGNORECASE,
         )
@@ -417,6 +634,48 @@ class OllamaChronicler:
             raise ValueError(
                 "chronicle passage infers an absence without an explicit negative event"
             )
+        cited_event_types = {event.event_type for event in cited_events}
+        cited_facts = " ".join(
+            json.dumps(event.payload, ensure_ascii=False) for event in cited_events
+        ).casefold()
+        for pattern in _EXPLICIT_FACT_PATTERNS:
+            match = pattern.search(text)
+            if match and not all(
+                token in cited_facts
+                for token in re.findall(r"\w+", match.group(0).casefold())
+            ):
+                raise ValueError(
+                    "chronicle object or environmental claim requires an explicit event fact"
+                )
+        social_entity = _SOCIAL_ENTITY_PATTERN.search(text)
+        if (
+            social_entity
+            and social_entity.group(0).casefold() not in cited_facts
+            and "FamilyGroupUpdated" not in cited_event_types
+        ):
+            raise ValueError(
+                "chronicle social entity claim requires a cited FamilyGroupUpdated "
+                "event or explicit event fact"
+            )
+        if (
+            _SUBJECTIVE_STATE_PATTERN.search(text)
+            and not cited_event_types & _SUBJECTIVE_EVENT_TYPES
+        ):
+            raise ValueError(
+                "chronicle subjective claim requires a cited private or somatic event"
+            )
+        for pattern, compatible_event_types, label in _ACTION_CLAIM_RULES:
+            if pattern.search(text) and not cited_event_types & compatible_event_types:
+                raise ValueError(
+                    f"chronicle action claim requires a cited {label} event"
+                )
+
+    @staticmethod
+    def _validate_offscreen_voice(text: str) -> None:
+        if _FIRST_PERSON_PATTERN.search(text):
+            raise ValueError("chronicle must not use a first-person narrator")
+        if _NARRATOR_SELF_REFERENCE_PATTERN.search(text):
+            raise ValueError("chronicle must not represent the narrator as an actor")
 
     @staticmethod
     def _schema() -> dict[str, Any]:
@@ -513,8 +772,16 @@ class ChronicleWorker:
             if not pending:
                 return None
             through_sequence = pending[-1].sequence or 0
+            narratable = tuple(
+                event
+                for event in pending
+                if event.event_type not in _NON_NARRATABLE_EVENT_TYPES
+            )
+            if not narratable:
+                chronicle_store.advance_source_sequence(through_sequence)
+                return None
             context = ChronicleContext(
-                events=tuple(pending),
+                events=narratable,
                 world=world_projection(
                     replay(
                         [
@@ -526,7 +793,75 @@ class ChronicleWorker:
                 ),
             )
             entry = self.chronicler.narrate(context)
-            return chronicle_store.append(entry)
+            persisted = chronicle_store.append(entry)
+            chronicle_store.advance_source_sequence(through_sequence)
+            return persisted
+
+
+def narrative_event_projection(
+    event: EventEnvelope, world: dict[str, Any]
+) -> dict[str, Any]:
+    """Project one occurred event without exposing unrelated world possibilities."""
+    actors = []
+    world_agents = world.get("agents", {})
+    for agent_id in event.actor_ids:
+        agent = world_agents.get(agent_id, {})
+        actors.append({"agent_id": agent_id, "name": agent.get("name", agent_id)})
+    entities: dict[str, dict[str, Any]] = {}
+    entity_collections = (
+        "agents",
+        "resources",
+        "activities",
+        "resonance_nodes",
+        "cooperations",
+        "disputes",
+        "family_groups",
+    )
+    for identifier in _payload_identifiers(event.payload):
+        for collection_name in entity_collections:
+            entity = world.get(collection_name, {}).get(identifier)
+            if entity is not None:
+                entities[identifier] = _narrative_entity_projection(
+                    identifier, collection_name, entity
+                )
+                break
+    return {
+        "event_id": event.event_id,
+        "sequence": event.sequence,
+        "world_tick": event.world_tick,
+        "world_time": event.world_time,
+        "event_type": event.event_type,
+        "actors": actors,
+        "location": event.location,
+        "facts": event.payload,
+        "referenced_entities": entities,
+    }
+
+
+def _payload_identifiers(value: Any) -> set[str]:
+    if isinstance(value, dict):
+        return set().union(*(_payload_identifiers(item) for item in value.values()))
+    if isinstance(value, (list, tuple)):
+        return set().union(*(_payload_identifiers(item) for item in value))
+    return {value} if isinstance(value, str) else set()
+
+
+def _narrative_entity_projection(
+    identifier: str, collection_name: str, value: Any
+) -> dict[str, Any]:
+    if not isinstance(value, dict):
+        return {"kind": collection_name, "id": identifier}
+    safe_fields = {
+        "agents": ("agent_id", "name"),
+        "resources": ("resource_id", "kind", "label"),
+        "activities": ("activity_id", "label"),
+        "resonance_nodes": ("node_id", "label"),
+        "cooperations": ("proposal_id", "proposer_id", "target_id", "activity_id"),
+        "disputes": ("dispute_id", "opener_id", "target_id", "subject_event_id"),
+        "family_groups": (),
+    }[collection_name]
+    projected = {key: value[key] for key in safe_fields if key in value}
+    return {"kind": collection_name, "id": identifier, **projected}
 
 
 def default_chronicle_path(event_database_path: str | Path) -> Path:
