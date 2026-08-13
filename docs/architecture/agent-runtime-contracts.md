@@ -204,9 +204,9 @@ Un'intenzione contiene `action_type`, `target_id`, `destination`, `duration_minu
 
 ### Attenzione selettiva progressiva (ADR-0021)
 
-Con opt-in `--selective-attention`, una nuova deliberazione non riceve l'intera
-mente persistente. Il runtime costruisce un working set privato senza scegliere
-comportamento:
+Per default, una nuova deliberazione non riceve l'intera mente persistente. Il
+runtime costruisce un working set privato senza scegliere comportamento;
+`--full-context` conserva un rollback diagnostico esplicito:
 
 - [ATT-001] `focal`: ancoraggio stabile del sé, trigger, corpo, percezioni e affordance locali;
 - [ATT-002] `contextual`: aggiunge soltanto strutture mentali e memorie legate agli anchor correnti;

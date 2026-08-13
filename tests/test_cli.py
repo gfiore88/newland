@@ -1,6 +1,8 @@
 from __future__ import annotations
 
 import unittest
+from contextlib import redirect_stderr
+from io import StringIO
 from pathlib import Path
 
 from newland_engine.cli import build_parser, run_continuously
@@ -47,6 +49,7 @@ class CliTests(unittest.TestCase):
         self.assertFalse(args.allow_cloud_live)
         self.assertIsNone(args.cloud_token_cap)
         self.assertIsNone(args.max_activations)
+        self.assertTrue(args.selective_attention)
 
     def test_live_accepts_explicit_dashscope_gates_and_finite_canary(self) -> None:
         args = build_parser().parse_args(
@@ -114,14 +117,26 @@ class CliTests(unittest.TestCase):
             str(args.prompt_registry).endswith("docs/prompts/agent-cognition")
         )
 
-    def test_selective_attention_requires_explicit_opt_in_during_canary(self) -> None:
+    def test_selective_attention_is_default_with_explicit_full_context_opt_out(
+        self,
+    ) -> None:
         parser = build_parser()
 
-        run = parser.parse_args(["run", "--selective-attention"])
-        live = parser.parse_args(["live", "--selective-attention"])
+        run = parser.parse_args(["run"])
+        live = parser.parse_args(["live"])
+        explicit = parser.parse_args(["live", "--selective-attention"])
+        full_context = parser.parse_args(["live", "--full-context"])
 
         self.assertTrue(run.selective_attention)
         self.assertTrue(live.selective_attention)
+        self.assertTrue(explicit.selective_attention)
+        self.assertFalse(full_context.selective_attention)
+
+    def test_attention_mode_flags_are_mutually_exclusive(self) -> None:
+        with redirect_stderr(StringIO()), self.assertRaises(SystemExit):
+            build_parser().parse_args(
+                ["live", "--selective-attention", "--full-context"]
+            )
 
     def test_prompt_commands_expose_status_run_and_rollback(self) -> None:
         parser = build_parser()

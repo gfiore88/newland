@@ -4,6 +4,18 @@ Registro cronologico append-only delle attività di Ingest, Query e Lint della w
 
 ---
 
+## [2026-08-13] adr | Proposta ADR-0024 - Selective attention predefinita
+- Proposto di rendere l'attenzione selettiva il default coerente di `newland run` e `newland live`.
+- Previsto `--full-context` come opt-out diagnostico esplicito e mantenuto `--selective-attention` come alias compatibile.
+- Giovanni Fiore ha approvato esplicitamente ADR-0024; l'implementazione test-first è autorizzata.
+
+## [2026-08-13] implementation | ADR-0024 - Default selettivo con opt-out
+- `newland run` e `newland live` attivano ora l'attenzione selettiva senza flag aggiuntivi.
+- Introdotto `--full-context` come rollback diagnostico; il parser rifiuta la combinazione con `--selective-attention`.
+- Conservato `--selective-attention` come alias compatibile per script e comandi esistenti.
+- Suite completa verde: 214 test e compilazione Python.
+- Canary Ollama finito senza flag su copia temporanea: il failure ledger conferma `selective-attention-v2`; Qwen 7.6B ha prodotto un differimento valido per aggiornamenti mentali non grounded, senza ricadere nel full-context.
+
 ## [2026-08-13] adr | Proposta ADR-0023 - Contratto terminale L3
 - Il canary selettivo ha differito John Flower perché il contratto reflective offriva ancora `context_expansion`, forma sempre respinta al ceiling.
 - Corretto l'audit operativo: `max_activations` conta già ogni ciclo terminale, incluso il differimento; il difetto è il costo interno e la contraddizione del singolo ciclo, non un loop illimitato.

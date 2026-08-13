@@ -79,6 +79,7 @@
 - [adr-0021-selective-cognitive-attention-and-progressive-deliberation.md](adr/adr-0021-selective-cognitive-attention-and-progressive-deliberation.md) - *ADR-0021 accettato: working set attentivo minimo, recupero progressivo e richiesta generativa di contesto.*
 - [adr-0022-grounded-non-interactive-silent-chronicler.md](adr/adr-0022-grounded-non-interactive-silent-chronicler.md) - *ADR-0022 accettato: Cronista fuori campo, event-first, senza agency e con grounding deterministico.*
 - [adr-0023-terminal-reflective-attention-contract.md](adr/adr-0023-terminal-reflective-attention-contract.md) - *ADR-0023 approvato: L3 decision-only, accounting dei cicli e canary coerente col budget.*
+- [adr-0024-selective-attention-default-with-full-context-opt-out.md](adr/adr-0024-selective-attention-default-with-full-context-opt-out.md) - *ADR-0024 approvato: attenzione selettiva predefinita con rollback `--full-context`.*
 
 ---
 

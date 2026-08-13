@@ -70,6 +70,23 @@ def _add_prompt_options(parser: argparse.ArgumentParser) -> None:
     parser.add_argument("--prompt-ledger", type=Path)
 
 
+def _add_attention_options(parser: argparse.ArgumentParser) -> None:
+    attention = parser.add_mutually_exclusive_group()
+    attention.add_argument(
+        "--selective-attention",
+        dest="selective_attention",
+        action="store_true",
+        help="use progressive selective attention (default)",
+    )
+    attention.add_argument(
+        "--full-context",
+        dest="selective_attention",
+        action="store_false",
+        help="disable selective attention for diagnostic rollback",
+    )
+    parser.set_defaults(selective_attention=True)
+
+
 def _cloud_settings(args: argparse.Namespace) -> dict[str, str]:
     values: dict[str, str] = {}
     if args.env_file.is_file():
@@ -105,7 +122,7 @@ def build_parser() -> argparse.ArgumentParser:
     )
     _add_live_cloud_options(run_parser)
     _add_prompt_options(run_parser)
-    run_parser.add_argument("--selective-attention", action="store_true")
+    _add_attention_options(run_parser)
     run_parser.add_argument(
         "--model",
         action="append",
@@ -181,7 +198,7 @@ def build_parser() -> argparse.ArgumentParser:
     )
     _add_live_cloud_options(live_parser)
     _add_prompt_options(live_parser)
-    live_parser.add_argument("--selective-attention", action="store_true")
+    _add_attention_options(live_parser)
     live_parser.add_argument("--allow-prompt-annealing", action="store_true")
     live_parser.add_argument(
         "--prompt-annealer-model", default="qwen2.5:3b"
