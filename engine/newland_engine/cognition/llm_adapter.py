@@ -1,11 +1,23 @@
-import json
 import hashlib
+import json
 from dataclasses import replace
 from urllib.error import URLError
 from urllib.request import Request, urlopen
 from uuid import uuid4
 
+from .attention import (
+    context_expansion_allowed,
+    parse_context_expansion,
+    selective_response_schema,
+    selective_system_instruction,
+    source_id_repair_instruction,
+)
 from .exceptions import CognitionUnavailable
+from .parsing import parse_intention, parse_memory_appraisals, parse_mental_updates
+from .prompt_learning import PromptFailure, PromptFailureLedger
+from .prompt_registry import PromptRegistry
+from .prompting import build_private_context
+from .schema import DEFAULT_PROMPT_REGISTRY
 from .types import (
     AttentionSchedule,
     CognitionContext,
@@ -13,16 +25,6 @@ from .types import (
     ContextExpansionRequest,
 )
 from .validation import validate_cognition_result
-from .prompting import build_private_context
-from .prompt_learning import PromptFailure, PromptFailureLedger
-from .prompt_registry import PromptRegistry
-from .schema import DEFAULT_PROMPT_REGISTRY
-from .parsing import parse_intention, parse_memory_appraisals, parse_mental_updates
-from .attention import (
-    ATTENTION_SYSTEM_INSTRUCTION,
-    parse_context_expansion,
-    progressive_response_schema,
-)
 
 
 class OllamaCognition:
@@ -54,13 +56,15 @@ class OllamaCognition:
         system_prompt = artifact.system_prompt
         response_schema = artifact.schema
         if context.attention_level != "full":
-            system_prompt += f" {ATTENTION_SYSTEM_INSTRUCTION}"
-            response_schema = progressive_response_schema(artifact.schema)
+            system_prompt += f" {selective_system_instruction(context.attention_level)}"
+            response_schema = selective_response_schema(
+                artifact.schema, context.attention_level
+            )
         effective_version = artifact.version
         effective_prompt_hash = artifact.prompt_hash
         effective_schema_hash = artifact.schema_hash
         if context.attention_level != "full":
-            effective_version += "+selective-attention-v1"
+            effective_version += "+selective-attention-v2"
             effective_prompt_hash = hashlib.sha256(system_prompt.encode()).hexdigest()
             effective_schema_hash = hashlib.sha256(
                 json.dumps(
@@ -92,7 +96,7 @@ class OllamaCognition:
                 content = self._request(messages, response_schema)
                 parsed = json.loads(content)
                 if (
-                    context.attention_level != "full"
+                    context_expansion_allowed(context.attention_level)
                     and "context_expansion" in parsed
                 ):
                     expansion = parse_context_expansion(parsed)
@@ -133,7 +137,14 @@ class OllamaCognition:
             except _OllamaTransportFailure as error:
                 failures.append({"model": self.model, "error": str(error)})
                 break
-            except (RuntimeError, TypeError, ValueError, json.JSONDecodeError) as error:
+            except (
+                AttributeError,
+                KeyError,
+                RuntimeError,
+                TypeError,
+                ValueError,
+                json.JSONDecodeError,
+            ) as error:
                 contract_failed = True
                 self._record_failure(effective_artifact, attempt, error)
                 failures.append({"model": self.model, "error": str(error)})
@@ -144,8 +155,9 @@ class OllamaCognition:
                             "role": "user",
                             "content": (
                                 "La risposta precedente non rispettava lo schema o i vincoli: "
-                                f"{error}. Rivaluta autonomamente la stessa situazione privata e "
-                                "restituisci una sola intenzione JSON valida."
+                                f"{error}.{source_id_repair_instruction(context)} "
+                                "Rivaluta autonomamente la stessa situazione privata e "
+                                "restituisci un risultato cognitivo JSON valido."
                             ),
                         },
                     ]

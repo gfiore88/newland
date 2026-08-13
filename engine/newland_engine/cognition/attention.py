@@ -47,6 +47,14 @@ ATTENTION_SYSTEM_INSTRUCTION = (
     "Chiedi esclusivamente domini ammessi e anchor_id già visibili. Una richiesta "
     "non è un'azione e non deve contenere intenzione o aggiornamenti mentali."
 )
+REFLECTIVE_SYSTEM_INSTRUCTION = (
+    "Sei al livello riflessivo terminale: tutto il contesto disponibile è già "
+    "presente. Restituisci esclusivamente il risultato cognitivo canonico; non "
+    "sono disponibili ulteriori richieste di contesto. Nei campi source_ids "
+    "copia soltanto ID esatti presenti nel contesto: non usare descrizioni. Se "
+    "manca un ID valido, non generare quell'aggiornamento mentale e lascia il "
+    "relativo array vuoto."
+)
 COMPACT_SCHEMA_LEGEND = (
     "Legenda contratto: obj! vieta campi extra; field! obbligatorio; field? "
     "opzionale; oneof(A|B) richiede una sola forma; arr[min..max]<T> è un array; "
@@ -96,6 +104,39 @@ def progressive_response_schema(decision_schema: dict[str, Any]) -> dict[str, An
         "additionalProperties": False,
     }
     return {"oneOf": [decision_schema, expansion_schema]}
+
+
+def context_expansion_allowed(level: AttentionLevel) -> bool:
+    return level in ("focal", "contextual")
+
+
+def selective_response_schema(
+    decision_schema: dict[str, Any], level: AttentionLevel
+) -> dict[str, Any]:
+    if context_expansion_allowed(level):
+        return progressive_response_schema(decision_schema)
+    return decision_schema
+
+
+def selective_system_instruction(level: AttentionLevel) -> str:
+    if context_expansion_allowed(level):
+        return ATTENTION_SYSTEM_INSTRUCTION
+    if level == "reflective":
+        return REFLECTIVE_SYSTEM_INSTRUCTION
+    return ""
+
+
+def source_id_repair_instruction(context: CognitionContext) -> str:
+    allowed = json.dumps(
+        list(visible_attention_provenance_ids(context)),
+        ensure_ascii=False,
+        separators=(",", ":"),
+    )
+    return (
+        f" ID ammessi: {allowed}. Nei source_ids copia solo uno di questi ID "
+        "esatti, mai descrizioni; se nessuno fonda un aggiornamento mentale, "
+        "rimuovi quell'aggiornamento."
+    )
 
 
 def compact_schema_contract(schema: dict[str, Any]) -> str:
@@ -332,6 +373,18 @@ def visible_attention_source_ids(context: CognitionContext) -> tuple[str, ...]:
             identifiers.update(memory.memory_ids)
             identifiers.update(memory.source_event_ids)
         identifiers.update(_focus_agent_ids(context))
+    return tuple(sorted(identifier for identifier in identifiers if identifier))
+
+
+def visible_attention_provenance_ids(context: CognitionContext) -> tuple[str, ...]:
+    identifiers = {
+        observation.event.event_id for observation in context.observations
+    }
+    if context.attention_level in {"contextual", "reflective", "full"}:
+        for memory in _visible_retrieved_memories(context):
+            identifiers.add(memory.memory_id)
+            identifiers.update(memory.memory_ids)
+            identifiers.update(memory.source_event_ids)
     return tuple(sorted(identifier for identifier in identifiers if identifier))
 
 

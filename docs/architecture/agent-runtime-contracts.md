@@ -179,7 +179,7 @@ Un'intenzione contiene `action_type`, `target_id`, `destination`, `duration_minu
 - [OPS-004] Il peso è configurazione operativa e non entra in prompt, percezioni, memorie o storia canonica.
 - [OPS-005] Fallimento o ritardo del Cronista lascia il batch derivato ripetibile; non ferma il ciclo agentico e non produce prosa sostitutiva.
 - [OPS-006] Ctrl-C ferma nuove ammissioni e attende la fine della transazione attiva prima di chiudere database e servizi.
-- [OPS-007] `/api/health` distingue componenti, code, workload in corso, attivazioni riuscite, differimenti cognitivi e backlog del Cronista.
+- [OPS-007] `/api/health` distingue componenti, code, workload in corso, attivazioni tentate, riuscite, differimenti cognitivi e backlog del Cronista.
 - [OPS-008] Il supervisore registra i modelli configurati ma non arresta né scarica processi Ollama che non ha avviato.
 - [OPS-009] I model spec qualificati `ollama:<model>` e `dashscope:<model>` definiscono pool e ordine di failover; un tag senza prefisso resta Ollama per retrocompatibilità.
 - [OPS-010] La live DashScope richiede `--allow-cloud-live`, credenziale locale, endpoint Alibaba HTTPS e cap cumulativo; il ledger operativo è separato dall'event store canonico.
@@ -211,8 +211,8 @@ comportamento:
 - [ATT-001] `focal`: ancoraggio stabile del sé, trigger, corpo, percezioni e affordance locali;
 - [ATT-002] `contextual`: aggiunge soltanto strutture mentali e memorie legate agli anchor correnti;
 - [ATT-003] `reflective`: rende disponibile il contesto privato ampio per rischio, disputa, risonanza o richiesta precedente;
-- [ATT-004] `ContextExpansionRequested` può chiedere domini enumerati e anchor già visibili; massimo due promozioni terminano a `reflective`;
-- [ATT-005] una richiesta invalida o ulteriore oltre il ceiling produce `CognitionDeferred`, mai un'azione sostitutiva;
+- [ATT-004] `ContextExpansionRequested` può chiedere domini enumerati e anchor già visibili soltanto a `focal` e `contextual`; massimo due promozioni terminano a `reflective`;
+- [ATT-005] `reflective` espone esclusivamente la decisione canonica e dichiara terminale il contesto disponibile; una richiesta programmatica non conforme oltre il ceiling produce `CognitionDeferred`, mai un'azione sostitutiva;
 - [ATT-006] provenance registra livello, espansioni, domini e source ID inclusi senza persistere il prompt.
 
 Il livello procedurale senza inferenza riguarda soltanto il completamento fisico

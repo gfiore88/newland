@@ -104,6 +104,7 @@ class LiveSupervisor:
             ),
         }
         self._successful_activations = 0
+        self._attempted_activations = 0
         self._cognition_deferrals = 0
         self._chronicle_entries = 0
         self._failures: list[dict[str, str]] = []
@@ -190,6 +191,7 @@ class LiveSupervisor:
         with self._lock:
             components = dict(self._components)
             activations = self._successful_activations
+            attempted_activations = self._attempted_activations
             deferrals = self._cognition_deferrals
             chronicle_entries = self._chronicle_entries
             failures = list(self._failures[-20:])
@@ -200,6 +202,7 @@ class LiveSupervisor:
         )
         return {
             "components": components,
+            "attempted_activations": attempted_activations,
             "successful_activations": activations,
             "cognition_deferrals": deferrals,
             "chronicle_entries": chronicle_entries,
@@ -239,6 +242,7 @@ class LiveSupervisor:
                     self.emit(list(events))
                     completed_activations += 1
                     with self._lock:
+                        self._attempted_activations += 1
                         if any(
                             event.event_type == "CognitionDeferred" for event in events
                         ):

@@ -8,7 +8,7 @@ import unittest
 import urllib.request
 from pathlib import Path
 
-from helpers import ScriptedTestCognition
+from helpers import ScriptedTestCognition, UnavailableTestCognition
 from newland_engine.chronicle import ChronicleContext, ChronicleEntry
 from newland_engine.live import LiveSupervisor
 from newland_engine.simulation import NewlandSimulation
@@ -219,6 +219,48 @@ class LiveSupervisorTests(unittest.TestCase):
             supervisor.shutdown()
 
             self.assertEqual(1, supervisor.health()["successful_activations"])
+
+    def test_finite_canary_counts_and_stops_after_three_deferrals(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            static_directory = root / "dist"
+            static_directory.mkdir()
+            (static_directory / "index.html").write_text(
+                "<!doctype html><title>Newland live</title>", encoding="utf-8"
+            )
+            from helpers import TEST_FIXTURE_PROFILES
+
+            database = root / "newland.db"
+            with NewlandSimulation(
+                database, cognition=ScriptedTestCognition()
+            ) as simulation:
+                simulation.admit_arrivals(TEST_FIXTURE_PROFILES[:1])
+            emitted: list[object] = []
+            supervisor = LiveSupervisor(
+                database,
+                static_directory=static_directory,
+                port=0,
+                poll_interval=0.01,
+                max_activations=3,
+                cognition=UnavailableTestCognition(),
+                chronicler=GeneratedTestChronicler(),
+                emit=emitted.extend,
+            )
+
+            supervisor.start()
+            supervisor.wait()
+            supervisor.shutdown()
+
+            health = supervisor.health()
+            deferrals = [
+                event
+                for event in emitted
+                if getattr(event, "event_type", None) == "CognitionDeferred"
+            ]
+            self.assertEqual(3, len(deferrals))
+            self.assertEqual(3, health["attempted_activations"])
+            self.assertEqual(0, health["successful_activations"])
+            self.assertEqual(3, health["cognition_deferrals"])
 
     def test_dashscope_canary_is_canonical_and_visible_in_http_health(self) -> None:
         with tempfile.TemporaryDirectory() as directory:

@@ -4,11 +4,26 @@ Registro cronologico append-only delle attività di Ingest, Query e Lint della w
 
 ---
 
+## [2026-08-13] adr | Proposta ADR-0023 - Contratto terminale L3
+- Il canary selettivo ha differito John Flower perché il contratto reflective offriva ancora `context_expansion`, forma sempre respinta al ceiling.
+- Corretto l'audit operativo: `max_activations` conta già ogni ciclo terminale, incluso il differimento; il difetto è il costo interno e la contraddizione del singolo ciclo, non un loop illimitato.
+- Proposto L3 decision-only, mantenendo repair, fallback generativi e differimento senza azioni statiche.
+- Registrato il requisito di riconciliare la prenotazione cloud interrotta e di non aumentare implicitamente il cap quasi esaurito.
+- Giovanni Fiore ha approvato esplicitamente ADR-0023.
+- Lo stato di `docs/adr/adr-0023-terminal-reflective-attention-contract.md` è passato da `Proposed` ad `Accepted`; l'implementazione test-first è stata autorizzata.
+
+## [2026-08-13] implementation | ADR-0023 - Contratto riflessivo terminale
+- Limitata `context_expansion` ai livelli focal e contextual; reflective espone soltanto la decisione canonica e la variante selettiva passa a `v2`.
+- Rafforzato il grounding dei `source_ids` nel prompt terminale e nei repair con i soli ID di evento o memoria visibili.
+- Aggiunti `attempted_activations` a health e il test che arresta il supervisor dopo tre differimenti esatti.
+- Riconciliata la prenotazione cloud interrotta: 95.759 token consumati, zero riservati e 4.241 residui; nessuna nuova chiamata Alibaba.
+- Canary isolati: Qwen 3B non supera ancora la provenance semantica, mentre Qwen 7.6B produce una decisione valida al primo tentativo; l'arbitro respinge correttamente la risorsa materiale inventata.
+- Compilazione Python e suite completa verdi: 212 test.
+
 ## [2026-08-13] adr | Proposta ADR-0022 - Cronista osservatore grounded
 - Diagnosticata una cronaca falsa generata dal solo evento `WorldInitialized`: il modello ha trasformato risorse e affordance configurate in azioni mai avvenute e ha parlato in prima persona.
 - Confermato che il log canonico contiene esclusivamente l'inizializzazione e non è stato modificato dalla narrazione derivata.
 - Proposto un contratto event-first con skip del bootstrap, cursore derivato indipendente, voce fuori campo in terza persona e gate deterministici evento-azione.
-- L'implementazione attende approvazione umana esplicita secondo la direttiva ADR del progetto.
 
 ## [2026-08-13] adr | Approvazione ADR-0022 - Cronista osservatore grounded
 - Giovanni Fiore ha approvato esplicitamente il contratto event-first e non interattivo del Cronista.

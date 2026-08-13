@@ -36,7 +36,8 @@ docs/
 │   ├── adr-0019-live-cloud-cognition-with-persistent-budget.md <-- ADR-0019 accettato (Alibaba nella live)
 │   ├── adr-0020-external-cognition-prompt-registry-and-autonomous-annealing.md <-- ADR-0020 accettato
 │   ├── adr-0021-selective-cognitive-attention-and-progressive-deliberation.md <-- ADR-0021 accettato
-│   └── adr-0022-grounded-non-interactive-silent-chronicler.md <-- ADR-0022 accettato
+│   ├── adr-0022-grounded-non-interactive-silent-chronicler.md <-- ADR-0022 accettato
+│   └── adr-0023-terminal-reflective-attention-contract.md <-- ADR-0023 approvato
 ├── agents/                                  <-- Specifiche ed Agenti
 │   └── templates/                           <-- Template Schede Personaggio (.agent.md)
 │       └── character-template.agent.md
@@ -82,12 +83,14 @@ docs/
 | **Governance ADR-0020** | [adr-0020-external-cognition-prompt-registry-and-autonomous-annealing.md](file:///Users/giovannifiore/Desktop/newland/docs/adr/adr-0020-external-cognition-prompt-registry-and-autonomous-annealing.md) | Registry esterno dei prompt cognitivi, learning ledger e annealing autonomo limitato con canary e rollback. |
 | **Governance ADR-0021** | [adr-0021-selective-cognitive-attention-and-progressive-deliberation.md](file:///Users/giovannifiore/Desktop/newland/docs/adr/adr-0021-selective-cognitive-attention-and-progressive-deliberation.md) | Attenzione selettiva approvata: working set privato, livelli progressivi ed espansione generativa del contesto. |
 | **Governance ADR-0022** | [adr-0022-grounded-non-interactive-silent-chronicler.md](file:///Users/giovannifiore/Desktop/newland/docs/adr/adr-0022-grounded-non-interactive-silent-chronicler.md) | Cronista event-first, fuori campo, privo di agency e validato deterministicamente. |
+| **Governance ADR-0023** | [adr-0023-terminal-reflective-attention-contract.md](file:///Users/giovannifiore/Desktop/newland/docs/adr/adr-0023-terminal-reflective-attention-contract.md) | L3 decision-only approvato, accounting dei cicli e canary coerente col budget. |
 | **Esperimento attenzione selettiva** | [2026-08-13-selective-attention-offline-payload.md](file:///Users/giovannifiore/Desktop/newland/docs/experiments/2026-08-13-selective-attention-offline-payload.md) | Misura offline della riduzione di contesto, contratto e payload complessivo stimato. |
 | **Esperimento Qwen Character** | [2026-08-13-qwen-flash-character-protocol-smoke.md](file:///Users/giovannifiore/Desktop/newland/docs/experiments/2026-08-13-qwen-flash-character-protocol-smoke.md) | Esito, consumo e limiti del primo smoke test offline del protocollo Alibaba. |
 | **Canary live Qwen Character** | [2026-08-13-qwen-flash-character-live-canary.md](file:///Users/giovannifiore/Desktop/newland/docs/experiments/2026-08-13-qwen-flash-character-live-canary.md) | Prova canonica finita di John Flower, hardening del contratto e consumo persistente Alibaba. |
 
 ## Wiki RAG: Fonti Aggiuntive
 - [Proposta UI dell'Observer](file:///Users/giovannifiore/Desktop/newland/docs/wiki/sources/src-newland-ui-proposal.md)
+- [Canary attenzione riflessiva terminale](file:///Users/giovannifiore/Desktop/newland/docs/experiments/2026-08-13-terminal-reflective-attention-canary.md)
 - [Alibaba Model Studio e benchmark cognitivo cloud](file:///Users/giovannifiore/Desktop/newland/docs/wiki/sources/src-brainstorming-10-alibaba-model-studio-cognition-benchmark.md)
 - [Attenzione cognitiva selettiva](file:///Users/giovannifiore/Desktop/newland/docs/wiki/sources/src-brainstorming-11-selective-cognitive-attention.md)
 - [Concetto di attenzione cognitiva selettiva](file:///Users/giovannifiore/Desktop/newland/docs/wiki/concepts/cnc-selective-cognitive-attention.md)

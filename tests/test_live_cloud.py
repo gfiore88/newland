@@ -8,18 +8,6 @@ from io import BytesIO
 from pathlib import Path
 from urllib.error import HTTPError
 
-from newland_engine.cognition.cloud_budget import (
-    CloudBudgetExceeded,
-    CloudUsageLedger,
-)
-from newland_engine.cognition.dashscope_adapter import DashScopeCognition
-from newland_engine.cognition.configuration import (
-    LiveCloudConfigurationError,
-    ModelSpec,
-    validate_live_model_specs,
-)
-from newland_engine.cognition.runtime import build_configured_cognition
-from newland_engine.cognition.prompt_learning import PromptFailureLedger
 from newland_engine.cognition import (
     AttentionSchedule,
     CognitionContext,
@@ -28,9 +16,21 @@ from newland_engine.cognition import (
     ContextExpansionRequest,
     GenerativeCognitionPool,
     MentalUpdates,
+    OllamaCognition,
 )
+from newland_engine.cognition.cloud_budget import (
+    CloudBudgetExceeded,
+    CloudUsageLedger,
+)
+from newland_engine.cognition.configuration import (
+    LiveCloudConfigurationError,
+    ModelSpec,
+    validate_live_model_specs,
+)
+from newland_engine.cognition.dashscope_adapter import DashScopeCognition
+from newland_engine.cognition.prompt_learning import PromptFailureLedger
+from newland_engine.cognition.runtime import build_configured_cognition
 from newland_engine.models import AgentMind, Intention, MaterialAgentState
-
 
 ALIBABA_ENDPOINT = (
     "https://workspace.ap-southeast-1.maas.aliyuncs.com/compatible-mode/v1"
@@ -119,6 +119,7 @@ def valid_response(*, include_usage: bool = True) -> dict[str, object]:
 
 def prompt_registry_for(directory: str | Path):
     from newland_engine.cognition.prompt_registry import PromptRegistry
+
     from tests.test_prompt_registry import write_registry
 
     registry_path = Path(directory) / "prompt-registry"
@@ -324,7 +325,7 @@ class DashScopeLiveCognitionTests(unittest.TestCase):
                 evidence = failures.pending(minimum_count=1)
 
         self.assertEqual(
-            "agent-cognition-v4+selective-attention-v1",
+            "agent-cognition-v4+selective-attention-v2",
             evidence[0]["prompt_version"],
         )
 
@@ -413,6 +414,140 @@ class DashScopeLiveCognitionTests(unittest.TestCase):
         self.assertIn("field! obbligatorio", system_prompt)
         self.assertNotIn('"properties"', system_prompt)
 
+    def test_contextual_provider_can_return_a_context_expansion_request(self) -> None:
+        expansion_response = {
+            "choices": [
+                {
+                    "message": {
+                        "content": json.dumps(
+                            {
+                                "context_expansion": {
+                                    "domains": ["beliefs"],
+                                    "anchor_ids": [],
+                                    "reason": "Serve una convinzione pertinente.",
+                                }
+                            }
+                        )
+                    }
+                }
+            ],
+            "usage": {"prompt_tokens": 20, "completion_tokens": 10, "total_tokens": 30},
+        }
+        with tempfile.TemporaryDirectory() as directory:
+            with CloudUsageLedger(Path(directory) / "cloud.db", global_cap=20_000) as ledger:
+                provider = DashScopeCognition(
+                    model="qwen-flash-character",
+                    api_key=API_KEY,
+                    base_url=ALIBABA_ENDPOINT,
+                    ledger=ledger,
+                    model_token_cap=20_000,
+                    requester=lambda request, timeout: expansion_response,
+                    prompt_registry=prompt_registry_for(directory),
+                )
+                output = provider.decide(
+                    replace(cognition_context(), attention_level="contextual")
+                )
+
+        self.assertIsInstance(output, ContextExpansionRequest)
+        self.assertEqual(("beliefs",), output.domains)
+
+    def test_reflective_dashscope_contract_is_terminal_and_decision_only(self) -> None:
+        requests: list[dict[str, object]] = []
+
+        def requester(request, timeout):
+            requests.append(json.loads(request.data))
+            return valid_response()
+
+        with tempfile.TemporaryDirectory() as directory:
+            with CloudUsageLedger(Path(directory) / "cloud.db", global_cap=20_000) as ledger:
+                provider = DashScopeCognition(
+                    model="qwen-flash-character",
+                    api_key=API_KEY,
+                    base_url=ALIBABA_ENDPOINT,
+                    ledger=ledger,
+                    model_token_cap=20_000,
+                    requester=requester,
+                    prompt_registry=prompt_registry_for(directory),
+                )
+                result = provider.decide(
+                    replace(cognition_context(), attention_level="reflective")
+                )
+
+        system_prompt = requests[0]["messages"][0]["content"]
+        self.assertIsInstance(result, CognitionResult)
+        self.assertEqual(
+            "agent-cognition-v4+selective-attention-v2", result.prompt_version
+        )
+        self.assertIn("tutto il contesto disponibile", system_prompt.lower())
+        self.assertIn("source_ids", system_prompt)
+        self.assertIn("array vuoto", system_prompt)
+        self.assertNotIn("context_expansion", system_prompt)
+        response_contract = system_prompt.split("risposta finale: ", 1)[1]
+        self.assertNotIn("oneof(", response_contract)
+
+    def test_reflective_ollama_contract_is_terminal_and_decision_only(self) -> None:
+        captured: dict[str, object] = {}
+
+        class RecordingOllama(OllamaCognition):
+            def _request(self, messages, schema):
+                captured["messages"] = messages
+                captured["schema"] = schema
+                return valid_response()["choices"][0]["message"]["content"]
+
+        with tempfile.TemporaryDirectory() as directory:
+            provider = RecordingOllama(
+                prompt_registry=prompt_registry_for(directory), max_attempts=1
+            )
+            result = provider.decide(
+                replace(cognition_context(), attention_level="reflective")
+            )
+
+        serialized_schema = json.dumps(captured["schema"])
+        system_prompt = captured["messages"][0]["content"]
+        self.assertEqual(
+            "agent-cognition-v4+selective-attention-v2", result.prompt_version
+        )
+        self.assertIn("tutto il contesto disponibile", system_prompt.lower())
+        self.assertNotIn("context_expansion", system_prompt)
+        self.assertNotIn("context_expansion", serialized_schema)
+        self.assertNotIn("oneOf", captured["schema"])
+
+    def test_reflective_ollama_repair_whitelists_visible_source_ids(self) -> None:
+        invalid = json.loads(
+            valid_response()["choices"][0]["message"]["content"]
+        )
+        invalid["mental_updates"]["reflections"] = [
+            {
+                "statement": "Esaminare gli edifici.",
+                "confidence": 0.6,
+                "source_ids": ["esaminare edifici"],
+            }
+        ]
+        responses = [
+            json.dumps(invalid),
+            valid_response()["choices"][0]["message"]["content"],
+        ]
+        captured_messages: list[list[dict[str, str]]] = []
+
+        class RepairingOllama(OllamaCognition):
+            def _request(self, messages, schema):
+                captured_messages.append(list(messages))
+                return responses.pop(0)
+
+        with tempfile.TemporaryDirectory() as directory:
+            provider = RepairingOllama(
+                prompt_registry=prompt_registry_for(directory), max_attempts=2
+            )
+            result = provider.decide(
+                replace(cognition_context(), attention_level="reflective")
+            )
+
+        repair = captured_messages[1][-1]["content"]
+        self.assertEqual(2, result.attempts)
+        self.assertIn("ID ammessi: []", repair)
+        self.assertNotIn("nwl-live-cloud", repair)
+        self.assertIn("risultato cognitivo JSON", repair)
+
     def test_valid_cloud_result_has_canonical_live_provenance_and_usage(self) -> None:
         with tempfile.TemporaryDirectory() as directory:
             with CloudUsageLedger(
@@ -442,8 +577,9 @@ class DashScopeLiveCognitionTests(unittest.TestCase):
                 self.assertNotIn(API_KEY, health)
 
     def test_provider_hot_reloads_candidate_between_complete_inferences(self) -> None:
-        from tests.test_prompt_registry import write_registry
         from newland_engine.cognition.prompt_registry import PromptRegistry
+
+        from tests.test_prompt_registry import write_registry
 
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
@@ -616,8 +752,9 @@ class DashScopeLiveCognitionTests(unittest.TestCase):
         self.assertNotIn("scegli move", repair)
 
     def test_exhausted_candidate_contract_failure_rolls_back_registry(self) -> None:
-        from tests.test_prompt_registry import write_registry
         from newland_engine.cognition.prompt_registry import PromptRegistry
+
+        from tests.test_prompt_registry import write_registry
 
         invalid = valid_response()
         invalid["choices"][0]["message"]["content"] = json.dumps(
@@ -710,6 +847,60 @@ class DashScopeLiveCognitionTests(unittest.TestCase):
 
 
 class ConfiguredCognitionRuntimeTests(unittest.TestCase):
+    def test_reflective_replay_ends_in_decision_after_two_expansions(self) -> None:
+        expansion = {
+            "choices": [
+                {
+                    "message": {
+                        "content": json.dumps(
+                            {
+                                "context_expansion": {
+                                    "domains": ["memories"],
+                                    "anchor_ids": [],
+                                    "reason": "Serve altro contesto pertinente.",
+                                }
+                            }
+                        )
+                    }
+                }
+            ],
+            "usage": {"prompt_tokens": 20, "completion_tokens": 10, "total_tokens": 30},
+        }
+        responses = [expansion, expansion, valid_response()]
+        requests: list[dict[str, object]] = []
+
+        def requester(request, timeout):
+            requests.append(json.loads(request.data))
+            return responses.pop(0)
+
+        with tempfile.TemporaryDirectory() as directory:
+            from tests.test_prompt_registry import write_registry
+
+            prompt_registry_path = Path(directory) / "prompt-registry"
+            write_registry(prompt_registry_path)
+            configured = build_configured_cognition(
+                ordinary_models=("dashscope:qwen-flash-character",),
+                reflective_models=(),
+                allow_cloud_live=True,
+                api_key=API_KEY,
+                base_url=ALIBABA_ENDPOINT,
+                cloud_token_cap=20_000,
+                ledger_path=Path(directory) / "cloud.db",
+                prompt_registry_path=prompt_registry_path,
+                selective_attention=True,
+                dashscope_requester=requester,
+            )
+            try:
+                result = configured.cognition.decide(cognition_context())
+            finally:
+                configured.close()
+
+        terminal_prompt = requests[2]["messages"][0]["content"]
+        self.assertEqual("reflective", result.attention_level)
+        self.assertEqual(2, result.attention_expansions)
+        self.assertEqual("rest", result.intention.action_type)
+        self.assertNotIn("context_expansion", terminal_prompt)
+
     def test_factory_runs_progressive_expansion_before_returning_intention(self) -> None:
         with tempfile.TemporaryDirectory() as directory:
             from tests.test_prompt_registry import write_registry
@@ -759,7 +950,7 @@ class ConfiguredCognitionRuntimeTests(unittest.TestCase):
         self.assertEqual(1, result.attention_expansions)
         self.assertEqual(("memories",), result.attention_domains)
         self.assertEqual(
-            "agent-cognition-v4+selective-attention-v1", result.prompt_version
+            "agent-cognition-v4+selective-attention-v2", result.prompt_version
         )
         self.assertEqual(64, len(result.prompt_hash))
         self.assertEqual(64, len(result.schema_hash))

@@ -78,6 +78,7 @@
 - [adr-0020-external-cognition-prompt-registry-and-autonomous-annealing.md](adr/adr-0020-external-cognition-prompt-registry-and-autonomous-annealing.md) - *ADR-0020 accettato: prompt registry esterno, evidenze persistenti e annealing autonomo limitato con rollback.*
 - [adr-0021-selective-cognitive-attention-and-progressive-deliberation.md](adr/adr-0021-selective-cognitive-attention-and-progressive-deliberation.md) - *ADR-0021 accettato: working set attentivo minimo, recupero progressivo e richiesta generativa di contesto.*
 - [adr-0022-grounded-non-interactive-silent-chronicler.md](adr/adr-0022-grounded-non-interactive-silent-chronicler.md) - *ADR-0022 accettato: Cronista fuori campo, event-first, senza agency e con grounding deterministico.*
+- [adr-0023-terminal-reflective-attention-contract.md](adr/adr-0023-terminal-reflective-attention-contract.md) - *ADR-0023 approvato: L3 decision-only, accounting dei cicli e canary coerente col budget.*
 
 ---
 
@@ -87,3 +88,4 @@
 - [Observer API Contract](file:///Users/giovannifiore/Desktop/newland/docs/architecture/observer-api-contract.md) - *Read model privilegiato, snapshot HTTP e stream SSE locali senza interferenza sulla simulazione.*
 - [Implementation Roadmap](file:///Users/giovannifiore/Desktop/newland/docs/architecture/implementation-roadmap.md) - *Milestone dal primo vertical slice al territorio sociale e all'observer WebGL.*
 - [Selective Attention Offline Payload](experiments/2026-08-13-selective-attention-offline-payload.md) - *Misura offline: −57,7% sul contesto focale e −39,8% sul payload stimato complessivo.*
+- [Terminal Reflective Attention Canary](experiments/2026-08-13-terminal-reflective-attention-canary.md) - *Replay L3 decision-only, riconciliazione ledger e confronto locale Qwen 3B/7.6B.*

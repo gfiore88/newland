@@ -1,22 +1,31 @@
 from __future__ import annotations
 
-import json
 import hashlib
-from dataclasses import replace
+import json
 from collections.abc import Callable
+from dataclasses import replace
 from time import monotonic
 from typing import Any
 from urllib.error import HTTPError, URLError
 from urllib.request import HTTPRedirectHandler, Request, build_opener
 from uuid import uuid4
 
+from .attention import (
+    COMPACT_SCHEMA_LEGEND,
+    compact_schema_contract,
+    context_expansion_allowed,
+    parse_context_expansion,
+    selective_response_schema,
+    selective_system_instruction,
+    source_id_repair_instruction,
+)
 from .cloud_budget import CloudBudgetExceeded, CloudUsageLedger
 from .configuration import validate_alibaba_endpoint
 from .exceptions import CognitionUnavailable
 from .parsing import parse_intention, parse_memory_appraisals, parse_mental_updates
-from .prompting import build_private_context
 from .prompt_learning import PromptFailure, PromptFailureLedger
 from .prompt_registry import PromptArtifact, PromptRegistry
+from .prompting import build_private_context
 from .schema import DEFAULT_PROMPT_REGISTRY
 from .types import (
     AttentionSchedule,
@@ -24,15 +33,7 @@ from .types import (
     CognitionResult,
     ContextExpansionRequest,
 )
-from .attention import (
-    ATTENTION_SYSTEM_INSTRUCTION,
-    COMPACT_SCHEMA_LEGEND,
-    compact_schema_contract,
-    parse_context_expansion,
-    progressive_response_schema,
-)
 from .validation import validate_cognition_result
-
 
 Requester = Callable[[Request, float], dict[str, Any]]
 Clock = Callable[[], float]
@@ -101,7 +102,7 @@ class DashScopeCognition:
         inference_id = str(uuid4())
         artifact = self.prompt_registry.snapshot()
         response_schema = (
-            progressive_response_schema(artifact.schema)
+            selective_response_schema(artifact.schema, context.attention_level)
             if context.attention_level != "full"
             else artifact.schema
         )
@@ -114,7 +115,7 @@ class DashScopeCognition:
             )
         )
         attention_instruction = (
-            f" {ATTENTION_SYSTEM_INSTRUCTION}"
+            f" {selective_system_instruction(context.attention_level)}"
             if context.attention_level != "full"
             else ""
         )
@@ -126,7 +127,7 @@ class DashScopeCognition:
         effective_prompt_hash = artifact.prompt_hash
         effective_schema_hash = artifact.schema_hash
         if progressive:
-            effective_version += "+selective-attention-v1"
+            effective_version += "+selective-attention-v2"
             effective_prompt_hash = hashlib.sha256(
                 effective_system_prompt.encode()
             ).hexdigest()
@@ -162,7 +163,7 @@ class DashScopeCognition:
                 content = str(body["choices"][0]["message"]["content"])
                 parsed_response = json.loads(content)
                 if (
-                    context.attention_level != "full"
+                    context_expansion_allowed(context.attention_level)
                     and "context_expansion" in parsed_response
                 ):
                     expansion = parse_context_expansion(parsed_response)
@@ -229,6 +230,7 @@ class DashScopeCognition:
                 self._record_prompt_failure(effective_artifact, attempt, error)
                 message = self._redact(str(error))
                 message += _material_contract_detail(parsed_response, context)
+                message += source_id_repair_instruction(context)
                 failures.append({"model": self.model, "error": message})
                 if attempt < self._max_attempts:
                     messages.extend(
