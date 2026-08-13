@@ -51,7 +51,8 @@ _NON_PRESENT_ACTION_PATTERN = re.compile(
     r"(?:è|sono)\s+(?:arrivat[oaie]|spostat[oaie])|"
     r"raccolse|raccolsero|prese|presero|portò|portarono|arrivò|arrivarono|"
     r"giunse|giunsero|camminò|camminarono|disse|dissero|parlò|parlarono|"
-    r"riposò|riposarono|osservò|osservarono|raccoglierà|raccoglieranno|"
+    r"riposò|riposarono|osservò|osservarono|notò|notarono|"
+    r"raccoglierà|raccoglieranno|"
     r"prenderà|prenderanno|porterà|porteranno|berrà|berranno|mangerà|"
     r"mangeranno|arriverà|arriveranno|andrà|andranno|parlerà|parleranno)\b",
     flags=re.IGNORECASE,

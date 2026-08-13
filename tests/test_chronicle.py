@@ -287,6 +287,7 @@ class ChronicleTests(unittest.TestCase):
 
         for claim in (
             "Elia ha raccolto le bacche.",
+            "Elia notò il sentiero.",
             "Elia raccoglierà le bacche.",
         ):
             with self.subTest(claim=claim):
