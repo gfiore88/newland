@@ -24,13 +24,13 @@ uv run newland --db data/newland.db live --model qwen2.5:3b
 uv run newland --db data/newland.db live \
   --model dashscope:qwen-flash-character \
   --model ollama:qwen2.5:3b \
-  --allow-cloud-live --cloud-token-cap 100000 --max-activations 1
+  --allow-cloud-live --cloud-token-cap 200000 --max-activations 1
 
 # Live continua Alibaba con fallback generativo locale dichiarato
 uv run newland --db data/newland.db live \
   --model dashscope:qwen-flash-character \
   --model ollama:qwen2.5:3b \
-  --allow-cloud-live --cloud-token-cap 100000
+  --allow-cloud-live --cloud-token-cap 200000
 # Il consumo cumulativo e il circuito sono visibili in /api/health.
 # Il ledger non canonico predefinito è data/newland.cloud-runtime.db.
 
@@ -39,7 +39,7 @@ uv run newland --db data/newland.db live \
 uv run newland --db data/newland.db live \
   --model dashscope:qwen-flash-character \
   --model ollama:qwen2.5:3b \
-  --allow-cloud-live --cloud-token-cap 100000 \
+  --allow-cloud-live --cloud-token-cap 200000 \
   --selective-attention --max-activations 3
 # Senza --selective-attention resta attivo il percorso full-context precedente.
 
@@ -58,7 +58,7 @@ uv run newland --db data/newland.db prompts rollback
 uv run newland --db data/newland.db live \
   --model dashscope:qwen-flash-character \
   --model ollama:qwen2.5:3b \
-  --allow-cloud-live --cloud-token-cap 100000 \
+  --allow-cloud-live --cloud-token-cap 200000 \
   --allow-prompt-annealing --prompt-annealer-model qwen2.5:3b
 
 # Failover fra modelli generativi, senza fallback statico

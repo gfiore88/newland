@@ -20,6 +20,11 @@ Registro cronologico append-only delle attività di Ingest, Query e Lint della w
 - Canary isolati: Qwen 3B non supera ancora la provenance semantica, mentre Qwen 7.6B produce una decisione valida al primo tentativo; l'arbitro respinge correttamente la risorsa materiale inventata.
 - Compilazione Python e suite completa verdi: 212 test.
 
+## [2026-08-13] operations | Estensione cap cloud autorizzata
+- Giovanni Fiore ha approvato esplicitamente il cap cumulativo totale di 200.000 token per i successivi run Alibaba.
+- Il launcher `scripts/start-live.sh` e gli esempi operativi usano ora 200.000 come default; `CLOUD_TOKEN_CAP` può ancora imporre un valore inferiore.
+- La policy di `qwen-flash-character` ammette fino a 250.000 token; opt-in, endpoint Alibaba, ledger persistente e limiti per modello restano invariati.
+
 ## [2026-08-13] adr | Proposta ADR-0022 - Cronista osservatore grounded
 - Diagnosticata una cronaca falsa generata dal solo evento `WorldInitialized`: il modello ha trasformato risorse e affordance configurate in azioni mai avvenute e ha parlato in prima persona.
 - Confermato che il log canonico contiene esclusivamente l'inizializzazione e non è stato modificato dalla narrazione derivata.

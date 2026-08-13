@@ -6,7 +6,7 @@ PORT="${PORT:-8765}"
 MODEL="${MODEL:-dashscope:qwen-flash-character}"
 FALLBACK_MODEL="${FALLBACK_MODEL:-ollama:qwen2.5:3b}"
 CHRONICLE_MODEL="${CHRONICLE_MODEL:-qwen3:8b}"
-CLOUD_TOKEN_CAP="${CLOUD_TOKEN_CAP:-100000}"
+CLOUD_TOKEN_CAP="${CLOUD_TOKEN_CAP:-200000}"
 DB_PATH="${1:-data/newland.db}"
 
 echo "🌿 Liberazione eventuale porta ${PORT}..."

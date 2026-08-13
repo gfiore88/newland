@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import unittest
+from pathlib import Path
 
 from newland_engine.cli import build_parser, run_continuously
 
@@ -19,6 +20,13 @@ class FakeContinuousSimulation:
 
 
 class CliTests(unittest.TestCase):
+    def test_launcher_defaults_to_approved_200k_cloud_cap(self) -> None:
+        launcher = (
+            Path(__file__).resolve().parents[1] / "scripts" / "start-live.sh"
+        ).read_text(encoding="utf-8")
+
+        self.assertIn('CLOUD_TOKEN_CAP="${CLOUD_TOKEN_CAP:-200000}"', launcher)
+
     def test_continuous_mode_is_explicit_and_preserves_finite_default(self) -> None:
         parser = build_parser()
 
