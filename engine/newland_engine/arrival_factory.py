@@ -16,6 +16,7 @@ from urllib.request import Request, urlopen
 from uuid import uuid4
 
 from .arrivals import ArrivalProfile
+from .cognition.language_detector import LANGUAGE_NAMES, check_language_mismatch
 from .models import AgentMind
 
 
@@ -72,7 +73,7 @@ class GenerativeArrivalFactory:
         inference_id = str(uuid4())
 
         messages = [
-            {"role": "system", "content": self._system_prompt()},
+            {"role": "system", "content": self._system_prompt(native_language)},
             {
                 "role": "user",
                 "content": json.dumps(
@@ -114,8 +115,8 @@ class GenerativeArrivalFactory:
                         {
                             "role": "user",
                             "content": (
-                                "La risposta precedente non rispettava lo schema: "
-                                f"{error}. Rigenera il profilo completo in JSON valido."
+                                "La risposta precedente non rispettava lo schema o i vincoli linguistici: "
+                                f"{error}. Rigenera il profilo completo in JSON valido nella lingua corretta."
                             ),
                         },
                     ]
@@ -138,6 +139,11 @@ class GenerativeArrivalFactory:
         for value in values:
             if not isinstance(value, str) or not value.strip():
                 raise ValueError("each value must be a non-empty string")
+            mismatch, detected = check_language_mismatch(value, native_language)
+            if mismatch:
+                raise ValueError(
+                    f"arrival value '{value}' violates native language '{native_language}': detected '{detected}'"
+                )
 
         temperament = data["temperament"]
         if not isinstance(temperament, list) or len(temperament) < 2:
@@ -152,6 +158,11 @@ class GenerativeArrivalFactory:
         for goal in goals:
             if not isinstance(goal, str) or not goal.strip():
                 raise ValueError("each goal must be a non-empty string")
+            mismatch, detected = check_language_mismatch(goal, native_language)
+            if mismatch:
+                raise ValueError(
+                    f"arrival goal '{goal}' violates native language '{native_language}': detected '{detected}'"
+                )
 
         skills_raw = data.get("skills", {})
         if not isinstance(skills_raw, dict):
@@ -170,6 +181,11 @@ class GenerativeArrivalFactory:
             raise ValueError(
                 "arrival_memory must be a vivid first-person recollection "
                 "(at least 20 characters)"
+            )
+        mismatch, detected = check_language_mismatch(arrival_memory, native_language)
+        if mismatch:
+            raise ValueError(
+                f"arrival_memory violates native language '{native_language}': detected '{detected}'"
             )
 
         mind = AgentMind(
@@ -221,7 +237,8 @@ class GenerativeArrivalFactory:
             ) from error
 
     @staticmethod
-    def _system_prompt() -> str:
+    def _system_prompt(native_language: str = "it") -> str:
+        lang_name = LANGUAGE_NAMES.get(native_language, f"codice '{native_language}'")
         return (
             "Sei il generatore di identità per i nuovi abitanti di Newland, "
             "un universo parallelo terrestre disaccoppiato dal mondo reale.\n\n"
@@ -237,16 +254,17 @@ class GenerativeArrivalFactory:
             "- La Cittadina Iniziale: il primo luogo conosciuto è una cittadina primordiale "
             "con vegetazione e clima terrestri, ma impregnata di un'atmosfera sottile e strana.\n\n"
             "COMPITO:\n"
-            "Dato il nome e la lingua madre di un nuovo abitante, genera la sua identità unica:\n"
-            "- values: 2-4 valori profondi che guidano questa persona (in italiano)\n"
-            "- temperament: 2-4 tratti di temperamento distintivi (in italiano)\n"
-            "- goals: 1-2 obiettivi iniziali personali al momento dell'arrivo (in italiano)\n"
-            "- skills: 2-3 competenze pratiche con proficiency 0.0-1.0 (chiavi in italiano)\n"
+            f"Dato il nome e la lingua madre ({lang_name}) di un nuovo abitante, genera la sua identità unica:\n"
+            f"- values: 2-4 valori profondi che guidano questa persona (nella lingua madre: {lang_name})\n"
+            f"- temperament: 2-4 tratti di temperamento distintivi (nella lingua madre: {lang_name})\n"
+            f"- goals: 1-2 obiettivi iniziali personali al momento dell'arrivo (nella lingua madre: {lang_name})\n"
+            f"- skills: 2-3 competenze pratiche con proficiency 0.0-1.0 (chiavi nella lingua madre: {lang_name})\n"
             "- arrival_memory: il ricordo vivido, personale e in prima persona della "
             "transizione verso Newland. Deve essere unico, sensoriale, specifico. "
             "Descrivi come questa persona specifica ha attraversato la soglia — "
             "stava guidando? camminando? in bicicletta? Cosa ha notato cambiare "
-            "nell'ambiente? Che sensazione fisica ha provato? (in italiano, 2-4 frasi)\n\n"
+            f"nell'ambiente? Che sensazione fisica ha provato? (nella lingua madre: {lang_name}, 2-4 frasi)\n\n"
+            f"VINCOLO LINGUISTICO ASSOLUTO: Tutti i campi testuali dell'identità (valori, temperamento, obiettivi, competenze, memoria d'arrivo) DEVONO essere formulati rigorosamente in {lang_name}.\n"
             "L'identità deve riflettere il nome e la cultura d'origine della persona. "
             "Non usare cliché. Ogni persona è radicalmente diversa.\n"
             "Restituisci soltanto il JSON richiesto."

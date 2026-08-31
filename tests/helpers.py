@@ -78,7 +78,7 @@ class ScriptedTestCognition:
                 target_id=incoming[-1].actor_ids[0],
                 spoken_content=self._line(language, reply=True),
                 language=language,
-                motivation_summary="Verificare il ciclo di reazione.",
+                motivation_summary=self._motivation(language, kind="reaction"),
                 confidence=0.9,
             )
         elif context.nearby_agents:
@@ -86,16 +86,16 @@ class ScriptedTestCognition:
             intention = Intention(
                 action_type="speak",
                 target_id=target_id,
-                spoken_content="Saluto generato dal test double.",
+                spoken_content=self._line(language, reply=False),
                 language=language,
-                motivation_summary="Verificare l'inizio dell'interazione.",
+                motivation_summary=self._motivation(language, kind="greeting"),
                 confidence=0.9,
             )
         else:
             intention = Intention(
                 action_type="rest",
                 duration_minutes=5,
-                motivation_summary="Verificare riposo in solitudine.",
+                motivation_summary=self._motivation(language, kind="rest"),
                 confidence=0.9,
             )
         return CognitionResult(
@@ -113,13 +113,44 @@ class ScriptedTestCognition:
             mental_updates=MentalUpdates(),
             attention_schedule=AttentionSchedule(
                 next_activation_in_ticks=6,
-                reason="Riesaminare autonomamente la situazione.",
+                reason=self._schedule_reason(language),
             ),
             provider="test-double",
             model="scripted-invariant-fixture",
             inference_id=str(uuid4()),
             attempts=1,
         )
+
+    @staticmethod
+    def _motivation(language: str, kind: str) -> str:
+        motivations = {
+            "ar": {
+                "reaction": "التحقق من دورة التفاعل واستجابة الآخرين.",
+                "greeting": "التحقق من بدء التفاعل الودي مع الآخرين.",
+                "rest": "التحقق من الراحة واستعادة الطاقة في هدوء.",
+            },
+            "es": {
+                "reaction": "Verificar el ciclo de reacción y responder adecuadamente.",
+                "greeting": "Verificar el inicio de la interacción con los demás.",
+                "rest": "Verificar el descanso en soledad para recuperar energía.",
+            },
+            "it": {
+                "reaction": "Verificare il ciclo di reazione.",
+                "greeting": "Verificare l'inizio dell'interazione.",
+                "rest": "Verificare riposo in solitudine.",
+            },
+        }
+        lang_dict = motivations.get(language, motivations["it"])
+        return lang_dict.get(kind, lang_dict["rest"])
+
+    @staticmethod
+    def _schedule_reason(language: str) -> str:
+        reasons = {
+            "ar": "إعادة فحص الموقف ذاتيا في الوقت المناسب.",
+            "es": "Reexaminar autónomamente la situación actual.",
+            "it": "Riesaminare autonomamente la situazione.",
+        }
+        return reasons.get(language, reasons["it"])
 
     @staticmethod
     def _line(language: str, *, reply: bool) -> str:
@@ -526,9 +557,17 @@ class CooperativeCycleTestCognition:
                 action_type="propose_cooperation",
                 target_id=context.nearby_agents[0][0],
                 activity_id=context.available_activities[0].activity_id,
-                spoken_content="Vorrei lavorare insieme su questo luogo.",
+                spoken_content=(
+                    "أود أن نعمل معًا في هذا المكان."
+                    if language == "ar"
+                    else "Vorrei lavorare insieme su questo luogo."
+                ),
                 language=language,
-                motivation_summary="Proporre liberamente un'attività condivisa.",
+                motivation_summary=(
+                    "اقتراح نشاط مشترك بحرية في هذا المكان."
+                    if language == "ar"
+                    else "Proporre liberamente un'attività condivisa."
+                ),
                 confidence=0.86,
             )
         elif proposal.status == "pending":
@@ -536,9 +575,17 @@ class CooperativeCycleTestCognition:
                 action_type="respond_cooperation",
                 proposal_id=proposal.proposal_id,
                 response="accept",
-                spoken_content="أقبل أن نعمل معًا.",
+                spoken_content=(
+                    "أقبل أن نعمل معًا."
+                    if language == "ar"
+                    else "Accetto con piacere di collaborare."
+                ),
                 language=language,
-                motivation_summary="Accettare liberamente la proposta percepita.",
+                motivation_summary=(
+                    "أقبل بحرية المقترح المشترك المدرك."
+                    if language == "ar"
+                    else "Accettare liberamente la proposta percepita."
+                ),
                 confidence=0.84,
             )
         else:
@@ -546,7 +593,11 @@ class CooperativeCycleTestCognition:
                 action_type="perform_cooperation",
                 proposal_id=proposal.proposal_id,
                 duration_minutes=10,
-                motivation_summary="Dare seguito all'accordo condiviso.",
+                motivation_summary=(
+                    "متابعة تنفيذ الاتفاق المشترك بيننا."
+                    if language == "ar"
+                    else "Dare seguito all'accordo condiviso."
+                ),
                 confidence=0.88,
             )
         return CognitionResult(
@@ -555,7 +606,11 @@ class CooperativeCycleTestCognition:
             mental_updates=MentalUpdates(),
             attention_schedule=AttentionSchedule(
                 next_activation_in_ticks=12,
-                reason="Riconsiderare autonomamente l'esperienza condivisa.",
+                reason=(
+                    "إعادة النظر في التجربة المشتركة بشكل مستقل."
+                    if language == "ar"
+                    else "Riconsiderare autonomamente l'esperienza condivisa."
+                ),
             ),
             provider="test-double",
             model="cooperative-cycle-fixture",

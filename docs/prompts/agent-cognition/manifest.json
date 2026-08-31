@@ -2,7 +2,20 @@
   "active_version": "agent-cognition-v4",
   "candidate_version": null,
   "format_version": 1,
-  "metrics": {},
+  "metrics": {
+    "dashscope:qwen-flash-character": {
+      "first_attempt_valid": 3,
+      "observations": 9,
+      "token_observations": 5,
+      "total_tokens": 20577
+    },
+    "ollama:qwen2.5:3b": {
+      "first_attempt_valid": 1,
+      "observations": 3,
+      "token_observations": 0,
+      "total_tokens": 0
+    }
+  },
   "previous_version": null,
   "rollout": {
     "failures": 0,
@@ -15,7 +28,7 @@
       "base": "versions/agent-cognition-v4/base.md",
       "examples": "versions/agent-cognition-v4/examples.json",
       "hashes": {
-        "base": "21cf4946a983b999d88cc14a7185f4caba7ff376630b0f36af0560892501ff68",
+        "base": "26dc9e7cb63cac7cba480c4e2d72ec570b2736e082304be9b7eb627ea807365f",
         "examples": "dcca123e3d88d1c03df8a10dee90e02808ea5e00b6c583cc4d89229272171b5e",
         "lessons": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
         "schema": "a7530dd1b8efb7929ec17f97a5877cffeaaa93f930e60b39bf26cb39ef0f6dc9"

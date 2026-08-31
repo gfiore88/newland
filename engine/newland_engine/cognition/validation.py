@@ -1,3 +1,4 @@
+from .language_detector import check_language_mismatch
 from .types import CognitionContext, CognitionResult, MemoryAppraisal, MentalUpdates
 from ..models import Intention
 
@@ -8,6 +9,7 @@ def validate_cognition_result(
     validate_appraisals(result.memory_appraisals, context)
     validate_mental_updates(result.mental_updates, context)
     validate_intention_context(result.intention, context)
+    validate_language_coherence(result, context)
 
 
 def validate_appraisals(
@@ -187,3 +189,145 @@ def validate_intention_context(
         and intention.node_id not in node_ids
     ):
         raise ValueError("resonance intention references a non-local node")
+
+
+def validate_language_coherence(
+    result: CognitionResult, context: CognitionContext
+) -> None:
+    expected_language = context.material_state.native_language or "it"
+    if expected_language == "und":
+        return
+
+    # 1. Motivation summary
+    if result.intention.motivation_summary:
+        mismatch, detected = check_language_mismatch(
+            result.intention.motivation_summary, expected_language
+        )
+        if mismatch:
+            raise ValueError(
+                f"character-authored motivation_summary violates native language '{expected_language}': detected '{detected}'"
+            )
+
+    # 2. Beliefs
+    for belief in result.mental_updates.beliefs:
+        mismatch, detected = check_language_mismatch(
+            belief.statement, expected_language
+        )
+        if mismatch:
+            raise ValueError(
+                f"character-authored belief violates native language '{expected_language}': detected '{detected}'"
+            )
+
+    # 3. Reflections
+    for reflection in result.mental_updates.reflections:
+        mismatch, detected = check_language_mismatch(
+            reflection.statement, expected_language
+        )
+        if mismatch:
+            raise ValueError(
+                f"character-authored reflection violates native language '{expected_language}': detected '{detected}'"
+            )
+
+    # 4. Goals
+    for goal in result.mental_updates.goals:
+        mismatch, detected = check_language_mismatch(
+            goal.goal, expected_language
+        )
+        if mismatch:
+            raise ValueError(
+                f"character-authored goal violates native language '{expected_language}': detected '{detected}'"
+            )
+        if goal.reason:
+            mismatch, detected = check_language_mismatch(
+                goal.reason, expected_language
+            )
+            if mismatch:
+                raise ValueError(
+                    f"character-authored goal reason violates native language '{expected_language}': detected '{detected}'"
+                )
+
+    # 5. Plans
+    for plan in result.mental_updates.plans:
+        mismatch, detected = check_language_mismatch(
+            plan.description, expected_language
+        )
+        if mismatch:
+            raise ValueError(
+                f"character-authored plan description violates native language '{expected_language}': detected '{detected}'"
+            )
+        for step in plan.steps:
+            mismatch, detected = check_language_mismatch(
+                step, expected_language
+            )
+            if mismatch:
+                raise ValueError(
+                    f"character-authored plan step violates native language '{expected_language}': detected '{detected}'"
+                )
+
+    # 6. Commitments
+    for commitment in result.mental_updates.commitments:
+        mismatch, detected = check_language_mismatch(
+            commitment.description, expected_language
+        )
+        if mismatch:
+            raise ValueError(
+                f"character-authored commitment violates native language '{expected_language}': detected '{detected}'"
+            )
+
+    # 7. Role interpretations
+    for role in result.mental_updates.role_interpretations:
+        mismatch, detected = check_language_mismatch(
+            role.interpretation, expected_language
+        )
+        if mismatch:
+            raise ValueError(
+                f"character-authored role interpretation violates native language '{expected_language}': detected '{detected}'"
+            )
+
+    # 8. Anamnesis fragments
+    for fragment in result.mental_updates.anamnesis_fragments:
+        mismatch, detected = check_language_mismatch(
+            fragment.content, expected_language
+        )
+        if mismatch:
+            raise ValueError(
+                f"character-authored anamnesis content violates native language '{expected_language}': detected '{detected}'"
+            )
+        mismatch, detected = check_language_mismatch(
+            fragment.interpretation, expected_language
+        )
+        if mismatch:
+            raise ValueError(
+                f"character-authored anamnesis interpretation violates native language '{expected_language}': detected '{detected}'"
+            )
+
+    # 9. Resonance orientation
+    if result.mental_updates.resonance_orientation:
+        mismatch, detected = check_language_mismatch(
+            result.mental_updates.resonance_orientation.interpretation, expected_language
+        )
+        if mismatch:
+            raise ValueError(
+                f"character-authored resonance interpretation violates native language '{expected_language}': detected '{detected}'"
+            )
+
+    # 10. Affect
+    if result.mental_updates.affect:
+        mismatch, detected = check_language_mismatch(
+            result.mental_updates.affect.interpretation, expected_language
+        )
+        if mismatch:
+            raise ValueError(
+                f"character-authored affect interpretation violates native language '{expected_language}': detected '{detected}'"
+            )
+
+    # 11. Attention schedule
+    if result.attention_schedule and result.attention_schedule.reason:
+        mismatch, detected = check_language_mismatch(
+            result.attention_schedule.reason, expected_language
+        )
+        if mismatch:
+            raise ValueError(
+                f"character-authored attention schedule reason violates native language '{expected_language}': detected '{detected}'"
+            )
+
