@@ -11,5 +11,5 @@ Newland non presenta confini esterni lineari né mari aperti verso il vuoto. Lo 
 - **Riciclo 100%**: Ogni ciclo idrologico, chimico e biologico si chiude perfettamente all'interno del bacino planetario.
 
 ## Riferimenti
-- Fonte: [src-brainstorming-01-closed-world-and-anti-consumerism.md](file:///Users/giovannifiore/Desktop/newland/docs/wiki/sources/src-brainstorming-01-closed-world-and-anti-consumerism.md)
-- Concetto correlato: [cnc-omeostasi-planetaria.md](file:///Users/giovannifiore/Desktop/newland/docs/wiki/concepts/cnc-omeostasi-planetaria.md)
+- Fonte: [src-brainstorming-01-closed-world-and-anti-consumerism.md](../sources/src-brainstorming-01-closed-world-and-anti-consumerism.md)
+- Concetto correlato: [cnc-omeostasi-planetaria.md](../concepts/cnc-omeostasi-planetaria.md)

@@ -11,6 +11,6 @@ I *Nodi di Risonanza* sono specifici luoghi geografici all'interno di Newland (e
 - **Soggettività dell'Esperienza**: L'effetto non è meccanico né uguale per tutti; ciascun individuo risuona in modo unico a seconda della propria predisposizione interiore.
 
 ## Riferimenti
-- Fonte: [src-brainstorming-05-subjective-ways-flashbacks-and-the-choice-to-just-live.md](file:///Users/giovannifiore/Desktop/newland/docs/wiki/sources/src-brainstorming-05-subjective-ways-flashbacks-and-the-choice-to-just-live.md)
-- Entità correlata: [ent-il-modo-di-newland.md](file:///Users/giovannifiore/Desktop/newland/docs/wiki/entities/ent-il-modo-di-newland.md)
-- Concetto correlato: [cnc-ricerca-anamnesi.md](file:///Users/giovannifiore/Desktop/newland/docs/wiki/concepts/cnc-ricerca-anamnesi.md)
+- Fonte: [src-brainstorming-05-subjective-ways-flashbacks-and-the-choice-to-just-live.md](../sources/src-brainstorming-05-subjective-ways-flashbacks-and-the-choice-to-just-live.md)
+- Entità correlata: [ent-il-modo-di-newland.md](ent-il-modo-di-newland.md)
+- Concetto correlato: [cnc-ricerca-anamnesi.md](../concepts/cnc-ricerca-anamnesi.md)

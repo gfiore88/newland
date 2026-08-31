@@ -12,6 +12,6 @@ La *Console dell'Architetto* è lo strumento extradiegetico a disposizione dell'
 - **Accesso all'LLM-Wiki**: Consultazione diretta dell'indice Karpathy `docs/index.md` e dei log cronologici `docs/log.md`.
 
 ## Riferimenti
-- ADR: [adr-0003-silent-chronicler-observer-architecture.md](file:///Users/giovannifiore/Desktop/newland/docs/adr/adr-0003-silent-chronicler-observer-architecture.md)
-- Entità correlata: [ent-cronista-silenzioso.md](file:///Users/giovannifiore/Desktop/newland/docs/wiki/entities/ent-cronista-silenzioso.md)
+- ADR: [adr-0003-silent-chronicler-observer-architecture.md](../../adr/adr-0003-silent-chronicler-observer-architecture.md)
+- Entità correlata: [ent-cronista-silenzioso.md](../entities/ent-cronista-silenzioso.md)
 - Proposta UI: [src-newland-ui-proposal.md](../sources/src-newland-ui-proposal.md)

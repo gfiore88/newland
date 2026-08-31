@@ -12,6 +12,6 @@ L'*Esplorazione Emergente* è il principio per cui la vera dimensione ed estensi
 3. **Pianeta Vivo**: Newland non è una mappa statica prefissata, ma un organismo cosmico che rivela la propria vastità al coraggio ed alla curiosità dei suoi abitanti.
 
 ## Riferimenti
-- Fonte: [src-brainstorming-06-natural-transition-initial-settlement-and-progressive-exploration.md](file:///Users/giovannifiore/Desktop/newland/docs/wiki/sources/src-brainstorming-06-natural-transition-initial-settlement-and-progressive-exploration.md)
-- Entità correlata: [ent-la-cittadina-iniziale.md](file:///Users/giovannifiore/Desktop/newland/docs/wiki/entities/ent-la-cittadina-iniziale.md)
-- Concetto correlato: [cnc-ricerca-anamnesi.md](file:///Users/giovannifiore/Desktop/newland/docs/wiki/concepts/cnc-ricerca-anamnesi.md)
+- Fonte: [src-brainstorming-06-natural-transition-initial-settlement-and-progressive-exploration.md](../sources/src-brainstorming-06-natural-transition-initial-settlement-and-progressive-exploration.md)
+- Entità correlata: [ent-la-cittadina-iniziale.md](../entities/ent-la-cittadina-iniziale.md)
+- Concetto correlato: [cnc-ricerca-anamnesi.md](cnc-ricerca-anamnesi.md)

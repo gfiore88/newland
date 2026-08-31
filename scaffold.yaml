@@ -1,0 +1,9 @@
+version: 1
+compatibility:
+  detection: assisted
+  runtimes:
+    - antigravity
+    - claude-code
+    - cursor
+    - gemini-cli
+    - codex

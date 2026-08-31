@@ -11,6 +11,6 @@
 2. **Ignorato ma Scopribile**: Non si conosce a priori; spetta alla coscienza umana dedicarsi, interpretarlo ed allinearsi con esso.
 
 ## Riferimenti
-- Fonte: [src-brainstorming-04-anamnesis-and-the-way-of-newland.md](file:///Users/giovannifiore/Desktop/newland/docs/wiki/sources/src-brainstorming-04-anamnesis-and-the-way-of-newland.md)
-- Concetto correlato: [cnc-ricerca-anamnesi.md](file:///Users/giovannifiore/Desktop/newland/docs/wiki/concepts/cnc-ricerca-anamnesi.md)
-- Entità correlata: [ent-topologia-circolare.md](file:///Users/giovannifiore/Desktop/newland/docs/wiki/entities/ent-topologia-circolare.md)
+- Fonte: [src-brainstorming-04-anamnesis-and-the-way-of-newland.md](../sources/src-brainstorming-04-anamnesis-and-the-way-of-newland.md)
+- Concetto correlato: [cnc-ricerca-anamnesi.md](../concepts/cnc-ricerca-anamnesi.md)
+- Entità correlata: [ent-topologia-circolare.md](ent-topologia-circolare.md)

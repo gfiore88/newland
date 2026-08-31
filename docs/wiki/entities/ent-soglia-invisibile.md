@@ -11,6 +11,6 @@ La *Soglia Invisibile* è il confine naturale attraverso cui si passa dal mondo 
 - **Consumazione dei Mezzi**: I veicoli a motore o la tecnologia trasportata oltre la soglia perdono gradualmente utilità, esaurendo carburante o energia, e vengono riassorbiti o abbandonati senza drammi.
 
 ## Riferimenti
-- Fonte: [src-brainstorming-06-natural-transition-initial-settlement-and-progressive-exploration.md](file:///Users/giovannifiore/Desktop/newland/docs/wiki/sources/src-brainstorming-06-natural-transition-initial-settlement-and-progressive-exploration.md)
-- Entità correlata: [ent-memoria-dell-arrivo.md](file:///Users/giovannifiore/Desktop/newland/docs/wiki/entities/ent-memoria-dell-arrivo.md)
-- Entità correlata: [ent-la-cittadina-iniziale.md](file:///Users/giovannifiore/Desktop/newland/docs/wiki/entities/ent-la-cittadina-iniziale.md)
+- Fonte: [src-brainstorming-06-natural-transition-initial-settlement-and-progressive-exploration.md](../sources/src-brainstorming-06-natural-transition-initial-settlement-and-progressive-exploration.md)
+- Entità correlata: [ent-memoria-dell-arrivo.md](ent-memoria-dell-arrivo.md)
+- Entità correlata: [ent-la-cittadina-iniziale.md](ent-la-cittadina-iniziale.md)

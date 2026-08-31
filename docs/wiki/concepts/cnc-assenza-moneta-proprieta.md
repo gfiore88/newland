@@ -11,5 +11,5 @@ Newland supera radicalmente l'infrastruttura economica del mondo moderno: non es
 - **Custodia Temporanea**: L'accesso alle risorse avviene esclusivamente in regime di uso etico e sostenibile per la sussistenza e l'armonia col bioma.
 
 ## Riferimenti
-- Fonte: [src-brainstorming-01-closed-world-and-anti-consumerism.md](file:///Users/giovannifiore/Desktop/newland/docs/wiki/sources/src-brainstorming-01-closed-world-and-anti-consumerism.md)
-- Entità correlata: [ent-codice-inviolabile.md](file:///Users/giovannifiore/Desktop/newland/docs/wiki/entities/ent-codice-inviolabile.md)
+- Fonte: [src-brainstorming-01-closed-world-and-anti-consumerism.md](../sources/src-brainstorming-01-closed-world-and-anti-consumerism.md)
+- Entità correlata: [ent-codice-inviolabile.md](../entities/ent-codice-inviolabile.md)

@@ -1,0 +1,762 @@
+{
+  "schemaVersion": 1,
+  "runtimes": [
+    "antigravity",
+    "claude-code",
+    "cursor",
+    "gemini-cli",
+    "codex"
+  ],
+  "managedFiles": [
+    {
+      "path": ".agents/agents/code-reviewer.md",
+      "sha256": "2d02acb9db1c37521d676587d2e0afb713c8983de957a78efdfa82d27e5fc3da",
+      "source": "base"
+    },
+    {
+      "path": ".agents/agents/directive-diff-author.md",
+      "sha256": "e6abee1b982bb79f0d2fe99c40c44541873e4ba42a5508d671bf41cb2af93493",
+      "source": "base"
+    },
+    {
+      "path": ".agents/agents/implementation-engineer.md",
+      "sha256": "2209802508de562e5ce28850fcb9051038d341143bc31b5ef2d6065bf4add375",
+      "source": "base"
+    },
+    {
+      "path": ".agents/agents/knowledge-curator.md",
+      "sha256": "cc37931c068b7fccf380ae990b816094cf6d3cf270cdb7762d940c2a150f3996",
+      "source": "base"
+    },
+    {
+      "path": ".agents/agents/product-analyst.md",
+      "sha256": "4b9419e451168fc5a492fbb17d427d0ce74a51f179900d1e748a7dc6a7a1534a",
+      "source": "base"
+    },
+    {
+      "path": ".agents/agents/qa-test-engineer.md",
+      "sha256": "7740b3e01734ca4f9d67d28a74a580e2b14ab330ef1ef8950877b56956a8583c",
+      "source": "base"
+    },
+    {
+      "path": ".agents/agents/run-evidence-analyst.md",
+      "sha256": "fa3ae2202e8ce7672468d9318b4d7bf2a43edf9561305c726160c96fd2adfcc6",
+      "source": "base"
+    },
+    {
+      "path": ".agents/agents/security-auditor.md",
+      "sha256": "66a3f68f1c691b600ddb44e88afb138e239d0572df37be84e1f9a427c887dd0a",
+      "source": "base"
+    },
+    {
+      "path": ".agents/agents/security-reviewer.md",
+      "sha256": "05fc2ef41580f4c969d37623ed6634d4187020a0da8e77cbc96b4b46c252768c",
+      "source": "base"
+    },
+    {
+      "path": ".agents/agents/software-architect.md",
+      "sha256": "f0c684558e3ae8f4a71ad5346685e7fe3cb58ca16bd913501cd97e37ce1084c6",
+      "source": "base"
+    },
+    {
+      "path": ".agents/agents/test-engineer.md",
+      "sha256": "c4acde91d6307d88515387344a129a2d0679134e587596c3517d73faffcd5aa6",
+      "source": "base"
+    },
+    {
+      "path": ".agents/agents/web-performance-auditor.md",
+      "sha256": "0928b1cf8103262a364bce0c1fc689a918852e2275441f1b2e687adfa1e607e9",
+      "source": "base"
+    },
+    {
+      "path": ".agents/annealing/proposals/README.md",
+      "sha256": "7c0399c4209a02f4b92c607feb07a023491c2962a678b1f77c719cbf83f8ab57",
+      "source": "base"
+    },
+    {
+      "path": ".agents/annealing/runs/README.md",
+      "sha256": "618bce080149c6a1f690c4ff76162c02daf4b49381b95f647645384ebf1e88f5",
+      "source": "base"
+    },
+    {
+      "path": ".agents/commands/addys/build.toml",
+      "sha256": "e25857cf424905bceea7f1250903eb801a8e79ed62ec67c2fd4d785969e47e62",
+      "source": "base"
+    },
+    {
+      "path": ".agents/commands/addys/code-simplify.toml",
+      "sha256": "640cdd34c26a04cabe6d3ea64ba5aad91bb68b16c8f7619a9e5fae6fe0a37ec8",
+      "source": "base"
+    },
+    {
+      "path": ".agents/commands/addys/constraints.toml",
+      "sha256": "bcc519db853a0ebdf0b07f378e2bc87cb112508d28e41f0d39dd1b17aa68def4",
+      "source": "base"
+    },
+    {
+      "path": ".agents/commands/addys/planning.toml",
+      "sha256": "0be6342ddff35204095b23c64a389323185624418c365390955c3c716eba4d85",
+      "source": "base"
+    },
+    {
+      "path": ".agents/commands/addys/review.toml",
+      "sha256": "a7ae7259a9e080731e0dd91368da728b89919d31488192e067b751cf472d5a8d",
+      "source": "base"
+    },
+    {
+      "path": ".agents/commands/addys/ship.toml",
+      "sha256": "a067c5c4ea484609ceb530b908c7fb707f184abae839826012ddca653517c1c5",
+      "source": "base"
+    },
+    {
+      "path": ".agents/commands/addys/spec.toml",
+      "sha256": "ef26c247995ff2cdacf8e0474e3b7433b0a851c258ba33a626da6525f842af8d",
+      "source": "base"
+    },
+    {
+      "path": ".agents/commands/addys/test.toml",
+      "sha256": "c54f004d67f9fd4f8a5c9ab753ef99d3dd3d12cdc304473ea61db8c8680fe84d",
+      "source": "base"
+    },
+    {
+      "path": ".agents/commands/addys/webperf.toml",
+      "sha256": "a7ff4a4ab3c3e20e22edb7582542264813f2c6c11c9687878f3ff9f6e5b529be",
+      "source": "base"
+    },
+    {
+      "path": ".agents/docs/agents.md",
+      "sha256": "e03481592a725146ed48ee22010086dcfebd1faf1373cb99e7f2ed4d2100275c",
+      "source": "base"
+    },
+    {
+      "path": ".agents/licenses/agent-skills-MIT.txt",
+      "sha256": "6f202f8bd568cd730dbb2b0d1f8e243bc74c2fa1f64dbce9b2c7ea08bd5c9fd7",
+      "source": "base"
+    },
+    {
+      "path": ".agents/licenses/awesome-copilot-MIT.txt",
+      "sha256": "e32449d23085399adc1222f7a17408b730550258e51627c153cb108ca9955823",
+      "source": "base"
+    },
+    {
+      "path": ".agents/prompts/analyze-agent-run.prompt.md",
+      "sha256": "6156dfbf5154ff263094160e362df1e7a7908b0f3a41d1d1c146d1ba2cb9bf8e",
+      "source": "base"
+    },
+    {
+      "path": ".agents/prompts/propose-agent-improvement.prompt.md",
+      "sha256": "67e0b7b914780e2e3de38d4e0c8543a9dee455d1e572bf7d17ded8f5b2ad11ce",
+      "source": "base"
+    },
+    {
+      "path": ".agents/references/accessibility-checklist.md",
+      "sha256": "61c759d94d52296231f5f310b92b401f56c44e4430dc3cc95ebac5d7b1d5ffac",
+      "source": "base"
+    },
+    {
+      "path": ".agents/references/definition-of-done.md",
+      "sha256": "d1c75d2ae65d2c7a9cd01f93fa8de63e00e75f2fe5d08be224d576157054dcee",
+      "source": "base"
+    },
+    {
+      "path": ".agents/references/observability-checklist.md",
+      "sha256": "28659e0a4b9625a434285fa9ede632802afa909f768d0f8d839dca227e53d8fe",
+      "source": "base"
+    },
+    {
+      "path": ".agents/references/orchestration-patterns.md",
+      "sha256": "61e543d86f19f86b83074f8c1c769455c7085a2c72dd47b1da21a8c63785be4a",
+      "source": "base"
+    },
+    {
+      "path": ".agents/references/performance-checklist.md",
+      "sha256": "40f564d1e62341e277c01ba42c42d95264b9ef3b8e5a23249dc6e121a7e70067",
+      "source": "base"
+    },
+    {
+      "path": ".agents/references/security-checklist.md",
+      "sha256": "a8bbff3b1ac9122985e98fbe9a8fa09cd8ad53b190bac7f8f0f63687900f7d7a",
+      "source": "base"
+    },
+    {
+      "path": ".agents/references/testing-patterns.md",
+      "sha256": "f0bf05acd0edcadc27297ad5b74f104c8103ccfedba1a05cd6d6ae4af8364c56",
+      "source": "base"
+    },
+    {
+      "path": ".agents/registry.md",
+      "sha256": "e2e55e2408ab9d23d8db2201d03ddabfbe26fb9f231b75f4fb8305e91a6ea5b7",
+      "source": "base"
+    },
+    {
+      "path": ".agents/rules/decision-governance.md",
+      "sha256": "56563e2b53e0cff8dd4fbc9e96861be43624ac50a3b82f6c300040c843bf7073",
+      "source": "base"
+    },
+    {
+      "path": ".agents/rules/knowledge-governance.md",
+      "sha256": "1c7f7ade78acb43286416b3d084ccf3c8efea7b1cfaf5e14ea22f9dd7cb7033c",
+      "source": "base"
+    },
+    {
+      "path": ".agents/rules/security-and-privacy.md",
+      "sha256": "dc1c9c77072f245f8012ab7739594f4a0fd54cf64ed9d7f5054c8d4a7ba557ae",
+      "source": "base"
+    },
+    {
+      "path": ".agents/skills/anneal-agent-directives/agents/openai.yaml",
+      "sha256": "c80058497079a5872dc89571b11af57a12458f83d5ee110c1c045dabec9975d2",
+      "source": "kernel-skill"
+    },
+    {
+      "path": ".agents/skills/anneal-agent-directives/references/annealing-process.md",
+      "sha256": "ffb6d17415fcea4eed3cc71ecdeb17c0eda996fa7da3175a5481543efb518110",
+      "source": "kernel-skill"
+    },
+    {
+      "path": ".agents/skills/anneal-agent-directives/SKILL.md",
+      "sha256": "706cb944e00ab85a6d284b0fedc3b2f60a2c701e516e0ab5b086e0ab37d3f946",
+      "source": "kernel-skill"
+    },
+    {
+      "path": ".agents/skills/api-and-interface-design/SKILL.md",
+      "sha256": "5dafd0c44a3aabf11cae5bcb34f6fcc24dfa5c01ba6e0d3176bce997f4d68bc8",
+      "source": "kernel-skill"
+    },
+    {
+      "path": ".agents/skills/bootstrap-agentic-repository/agents/openai.yaml",
+      "sha256": "1b0787042d5af700a665a55f997a1bf34916ca649be56a3c00379de988b2533c",
+      "source": "kernel-skill"
+    },
+    {
+      "path": ".agents/skills/bootstrap-agentic-repository/references/runtime-compatibility.md",
+      "sha256": "1a96a7472fdeffd840da445c295c5e240a12ba156d8b7429b0a0b4cc800c1034",
+      "source": "kernel-skill"
+    },
+    {
+      "path": ".agents/skills/bootstrap-agentic-repository/SKILL.md",
+      "sha256": "64de63b71700ad059c179f58184b084d01271d40837a26df32089b78f720a59b",
+      "source": "kernel-skill"
+    },
+    {
+      "path": ".agents/skills/browser-testing-with-devtools/SKILL.md",
+      "sha256": "4e3aacd6a380cd25bc6c2d67fdd1c926a9b22535b8a62109ecd33cefd909e3d9",
+      "source": "kernel-skill"
+    },
+    {
+      "path": ".agents/skills/ci-cd-and-automation/SKILL.md",
+      "sha256": "a6ed8ed56456b01ff8314c44eefc69897d9905ae4e06bb2b7036286efb79b5f0",
+      "source": "kernel-skill"
+    },
+    {
+      "path": ".agents/skills/code-review-and-quality/SKILL.md",
+      "sha256": "8f3cabca581bbf7cb5f0add3f7454e7a4523f9d4353a6a4a217e6fa515309612",
+      "source": "kernel-skill"
+    },
+    {
+      "path": ".agents/skills/code-simplification/SKILL.md",
+      "sha256": "f0c5ed754057eb0c1e027e2587f59de816651feb5e837242296c43ea21cf621d",
+      "source": "kernel-skill"
+    },
+    {
+      "path": ".agents/skills/constraint-driven-development/references/floor-guard.md",
+      "sha256": "dba15dad8f5a5cbae464ec8457e6dd014a7bcb3ad13a360a6908d54991a5415e",
+      "source": "kernel-skill"
+    },
+    {
+      "path": ".agents/skills/constraint-driven-development/SKILL.md",
+      "sha256": "19d0aba70ced988c67739d5edd2a9b124a0783788c2baa70a8cc64cdd90612e5",
+      "source": "kernel-skill"
+    },
+    {
+      "path": ".agents/skills/context-engineering/SKILL.md",
+      "sha256": "ff9d4e5706bdd2eb7de1bfed569f1f42d28e478979ce6fcc32e617e7861b491d",
+      "source": "kernel-skill"
+    },
+    {
+      "path": ".agents/skills/create-architectural-decision-record/SKILL.md",
+      "sha256": "c11af0c34fa034e36e622ad97f1194824c3cbbe675a8b17cdc0bedc91b188a72",
+      "source": "kernel-skill"
+    },
+    {
+      "path": ".agents/skills/curate-project-knowledge/agents/openai.yaml",
+      "sha256": "2b8c9e57ebc3d1d2cdc817d0e7afe85d5b7dad4527ddbaf8f6d15a7b4da28cd9",
+      "source": "kernel-skill"
+    },
+    {
+      "path": ".agents/skills/curate-project-knowledge/SKILL.md",
+      "sha256": "30acb4c9de150476408b7d06069bbb1fd6c27a7db928032214bcc33d6d44e33d",
+      "source": "kernel-skill"
+    },
+    {
+      "path": ".agents/skills/debugging-and-error-recovery/SKILL.md",
+      "sha256": "67ce2c9442da0c5a6e3515617fc9c4003cfe232ef7c7210da342f40f508f9958",
+      "source": "kernel-skill"
+    },
+    {
+      "path": ".agents/skills/deprecation-and-migration/SKILL.md",
+      "sha256": "92d9846321fab624eded7ac55d19a7738cfd2321c2be2e35eb153dcacf7359de",
+      "source": "kernel-skill"
+    },
+    {
+      "path": ".agents/skills/documentation-and-adrs/SKILL.md",
+      "sha256": "b867bb80fb681257c7625ae59a0dfd849b1fc0f0a2f0338e7923f38030df9793",
+      "source": "kernel-skill"
+    },
+    {
+      "path": ".agents/skills/doubt-driven-development/SKILL.md",
+      "sha256": "0a058297aa6bdf90b0ff45c3537af4cb0005f4af6b0d202fc07b7b5984db50ea",
+      "source": "kernel-skill"
+    },
+    {
+      "path": ".agents/skills/frontend-ui-engineering/SKILL.md",
+      "sha256": "2b74ac4862be3902ec918dceac9366a6fe83b9e003601c0deaf6be09c1766aca",
+      "source": "kernel-skill"
+    },
+    {
+      "path": ".agents/skills/git-workflow-and-versioning/SKILL.md",
+      "sha256": "39665e84d944fbb394dde5e4e60fc6497cd056002b5c7de6762213f7018ff0a3",
+      "source": "kernel-skill"
+    },
+    {
+      "path": ".agents/skills/govern-development-task/agents/openai.yaml",
+      "sha256": "cf77881cefa21bb9272e94945beb39f72cadd87f0283e752d6eaab823b542279",
+      "source": "kernel-skill"
+    },
+    {
+      "path": ".agents/skills/govern-development-task/references/decision-gates.md",
+      "sha256": "0f7dbcc4635161a9ce7ff9fb7222c57edad12dcdea36c0b34a8a399e17fdc98c",
+      "source": "kernel-skill"
+    },
+    {
+      "path": ".agents/skills/govern-development-task/SKILL.md",
+      "sha256": "6ec7138e4ca269d1763f2c7aca04a4ff3d0a37047c8bdeafbe787a249157e339",
+      "source": "kernel-skill"
+    },
+    {
+      "path": ".agents/skills/idea-refine/examples.md",
+      "sha256": "563204bfbf2f80a444151695205af4cb759e722b3d1e5460e08f278a69c89ba1",
+      "source": "kernel-skill"
+    },
+    {
+      "path": ".agents/skills/idea-refine/frameworks.md",
+      "sha256": "161ebc18fdf2d996bc62a87a2d747cf1bf53548354f8925de25c732c27f00309",
+      "source": "kernel-skill"
+    },
+    {
+      "path": ".agents/skills/idea-refine/refinement-criteria.md",
+      "sha256": "1ca2973a4d01b5cb37ab7ddb2eff77fa4e792634a33d0ce44961c068fc88d51a",
+      "source": "kernel-skill"
+    },
+    {
+      "path": ".agents/skills/idea-refine/scripts/idea-refine.sh",
+      "sha256": "f02a52408a4218047c032d221483abfbb48d11f090bb4915965c7419bf2e0e47",
+      "source": "kernel-skill"
+    },
+    {
+      "path": ".agents/skills/idea-refine/SKILL.md",
+      "sha256": "79e773058963adc7646b0115b4f8a4afc974c5ff95843e4ef1cafff3cb51899e",
+      "source": "kernel-skill"
+    },
+    {
+      "path": ".agents/skills/incremental-implementation/SKILL.md",
+      "sha256": "3a3581e7084a0dc85af420afcc91211a159d3dc46f3d81075a4d53c566b70b80",
+      "source": "kernel-skill"
+    },
+    {
+      "path": ".agents/skills/interview-me/SKILL.md",
+      "sha256": "1d94741d10d2c826cd0c191aea3981ee94c8abb27ef2a166f6a372117d06448f",
+      "source": "kernel-skill"
+    },
+    {
+      "path": ".agents/skills/observability-and-instrumentation/SKILL.md",
+      "sha256": "bcec2ada212de6d07daa16886859cc0f2d954c845fc65fdbb7b23106df6aa8c0",
+      "source": "kernel-skill"
+    },
+    {
+      "path": ".agents/skills/performance-optimization/SKILL.md",
+      "sha256": "00694d0c69bbde674d0e39de24052d90afea32d9fef9553eaee21a50a7e9b8cf",
+      "source": "kernel-skill"
+    },
+    {
+      "path": ".agents/skills/planning-and-task-breakdown/SKILL.md",
+      "sha256": "ed0f90cc5951ddd4bcab7f871f64efec93a49af9279ef93bc470da77ad8da3f7",
+      "source": "kernel-skill"
+    },
+    {
+      "path": ".agents/skills/prd/SKILL.md",
+      "sha256": "6772e6f0fcc7110d625c7f4595e4990e1910007676c36d217eda4e779041d5e5",
+      "source": "kernel-skill"
+    },
+    {
+      "path": ".agents/skills/security-and-hardening/SKILL.md",
+      "sha256": "2f9979b84678ca6f07e684bb862a086f5b27bfa6e9a0ad3d57c499dba47c2e50",
+      "source": "kernel-skill"
+    },
+    {
+      "path": ".agents/skills/shipping-and-launch/SKILL.md",
+      "sha256": "daa57a85dcd96dee03343272a432fce2ebf144c9d8ece9541eb6e1464dae27ac",
+      "source": "kernel-skill"
+    },
+    {
+      "path": ".agents/skills/source-driven-development/SKILL.md",
+      "sha256": "719d4e54083c90ded62112fb41df3dbc4619309118ee0e6aa4d846f92d8204af",
+      "source": "kernel-skill"
+    },
+    {
+      "path": ".agents/skills/spec-driven-development/SKILL.md",
+      "sha256": "615ff006266af06f36195a46e7db864512fc9b272fcb653bb51d601214701d04",
+      "source": "kernel-skill"
+    },
+    {
+      "path": ".agents/skills/test-driven-development/SKILL.md",
+      "sha256": "440fb3c9b76f4f1b0b564dfbaec19d370beab0167a3e2ab048ce59c5a865ecef",
+      "source": "kernel-skill"
+    },
+    {
+      "path": ".agents/skills/using-agent-skills/SKILL.md",
+      "sha256": "8bdbecb2f98cff2dbb70b3852c67d8dca179b27d2b1042aac040866d258ad471",
+      "source": "kernel-skill"
+    },
+    {
+      "path": ".agents/sources.lock.json",
+      "sha256": "62cbd80f59c3440fcab570c79797215fae679b9db209adab45d106ce59a150da",
+      "source": "base"
+    },
+    {
+      "path": ".agents/upstream/awesome-copilot/agents/adr-generator.agent.md",
+      "sha256": "abbf07c6a768a21baa94a1aed858510c8038cb89866461d47ab64817e9f347ac",
+      "source": "base"
+    },
+    {
+      "path": ".agents/upstream/awesome-copilot/agents/agent-governance-reviewer.agent.md",
+      "sha256": "83fb9073c86faaba2b1b9c40f12037125261739ad008f8df59aa58dc45fa738d",
+      "source": "base"
+    },
+    {
+      "path": ".agents/upstream/awesome-copilot/agents/prd.agent.md",
+      "sha256": "5d6d67c10825893aba682761e3d6404b430e915686f249057e9d544fd6e64c62",
+      "source": "base"
+    },
+    {
+      "path": ".agents/upstream/awesome-copilot/agents/principal-software-engineer.agent.md",
+      "sha256": "f0153bece9f3d0f87a9693f9b2a88e22756c156a727fe4dfc398cebb44d49185",
+      "source": "base"
+    },
+    {
+      "path": ".agents/upstream/awesome-copilot/agents/qa-subagent.agent.md",
+      "sha256": "2e3a7787fe28cd7eec3065a71b7b8bc446c8bcf74e4053897b7d385dc3ba2bbe",
+      "source": "base"
+    },
+    {
+      "path": ".agents/upstream/awesome-copilot/agents/se-security-reviewer.agent.md",
+      "sha256": "3b5fec1f93bf21e20b865493ceca30708738642887d00c68e0bd0051f2d0e1fc",
+      "source": "base"
+    },
+    {
+      "path": ".agents/upstream/awesome-copilot/instructions/agent-safety.instructions.md",
+      "sha256": "f32c666ffae1777a57475bce56fc49f01cc76cdd2fea82ff2b9d976fad0b8a8b",
+      "source": "base"
+    },
+    {
+      "path": ".agents/upstream/awesome-copilot/instructions/spec-driven-workflow-v1.instructions.md",
+      "sha256": "b664c3c3ffc55b9623e3fe986c3251e7c75d87ee8379a2af3b5143f745c7c39f",
+      "source": "base"
+    },
+    {
+      "path": ".agents/upstream/awesome-copilot/instructions/task-implementation.instructions.md",
+      "sha256": "fd9a224daaf1b01489b808bbb30e6cf9d7e6653cb975f0ef5f88b40648cdd70b",
+      "source": "base"
+    },
+    {
+      "path": ".agents/upstream/awesome-copilot/instructions/update-docs-on-code-change.instructions.md",
+      "sha256": "159ee49a9b6ba62f3d8cfb93a93c8e19f344f0571fdeb4462676144766cf0e4f",
+      "source": "base"
+    },
+    {
+      "path": ".agents/workflows/knowledge-ingest.md",
+      "sha256": "980af5b33ad0622a1316fdbfec5dbf1aaaf78fefc148363ae6e8fb05b59211ca",
+      "source": "base"
+    },
+    {
+      "path": ".agents/workflows/knowledge-lint.md",
+      "sha256": "81b3997d8c546a2701ddc71a588afacf9d8f4116650a147e7dc23ae14e52be49",
+      "source": "base"
+    },
+    {
+      "path": ".agents/workflows/task-lifecycle.md",
+      "sha256": "91dfdb137783f2f6c22f84735afb1cc8165b33668eaf24e761aa2eac3d626de6",
+      "source": "base"
+    },
+    {
+      "path": ".claude/agents/code-reviewer.md",
+      "sha256": "06e4b166f256d85edded907896e0d32644fa51911a3318dc69497b75c92a877a",
+      "source": "claude-code:generated-agent"
+    },
+    {
+      "path": ".claude/agents/directive-diff-author.md",
+      "sha256": "279219aa8ab178fbe2b797fe583cefe6368feaa13f9866a9f8bd823510ed12e7",
+      "source": "claude-code:generated-agent"
+    },
+    {
+      "path": ".claude/agents/implementation-engineer.md",
+      "sha256": "a7b543e738d23e53706fe9d6eb83969b2b27844adcfc35aeb7ed32e3c8520d70",
+      "source": "claude-code:generated-agent"
+    },
+    {
+      "path": ".claude/agents/knowledge-curator.md",
+      "sha256": "55ca6144f3249e89520b9175c6cb69f9f5fd4c7063512f51c881dc029719a01a",
+      "source": "claude-code:generated-agent"
+    },
+    {
+      "path": ".claude/agents/product-analyst.md",
+      "sha256": "e9af4474d0e1179cb3d154b44f3ca79012faf298697537b1f12417de556a4752",
+      "source": "claude-code:generated-agent"
+    },
+    {
+      "path": ".claude/agents/qa-test-engineer.md",
+      "sha256": "d762bdddefc68a47696a5bf6ce4af883fc40b48cef3c41c8b362109d59928104",
+      "source": "claude-code:generated-agent"
+    },
+    {
+      "path": ".claude/agents/run-evidence-analyst.md",
+      "sha256": "b3d8e2cd561a2966b0ac5057cdd40bfa33f446a77b3fea2c0f2725b4592693c6",
+      "source": "claude-code:generated-agent"
+    },
+    {
+      "path": ".claude/agents/security-auditor.md",
+      "sha256": "5b78f10c270be2cdd700862e86a6dbe190ea3e7120847895c3be8da9e31d000b",
+      "source": "claude-code:generated-agent"
+    },
+    {
+      "path": ".claude/agents/security-reviewer.md",
+      "sha256": "dcb5026ff64e675cf19810591c6543a938353a98d2071cbc9bde0785186ea232",
+      "source": "claude-code:generated-agent"
+    },
+    {
+      "path": ".claude/agents/software-architect.md",
+      "sha256": "d7a675fb6d8cf73264eadfe4499ea91c140455467d87d374e9021facad4267b8",
+      "source": "claude-code:generated-agent"
+    },
+    {
+      "path": ".claude/agents/test-engineer.md",
+      "sha256": "3fb9be3f73913786b40ce268669620ef7626cbcfe93e3102c502258b310e35ac",
+      "source": "claude-code:generated-agent"
+    },
+    {
+      "path": ".claude/agents/web-performance-auditor.md",
+      "sha256": "25588bf90ded2d528f969db151fbc11f1e88b50c8b4d70be74042429488228b2",
+      "source": "claude-code:generated-agent"
+    },
+    {
+      "path": ".codex/agents/code-reviewer.toml",
+      "sha256": "d9681b6a5ab0c45162b065ad88f617b4bd44c6b75de2f29b0c160bf5c5764cb8",
+      "source": "codex:generated-agent"
+    },
+    {
+      "path": ".codex/agents/directive-diff-author.toml",
+      "sha256": "d8e0ec0ea42801e60300853ac99aae4068d27a1640887f4d638b45bb5b4273ec",
+      "source": "codex:generated-agent"
+    },
+    {
+      "path": ".codex/agents/implementation-engineer.toml",
+      "sha256": "3a44575b72fb7395d98531e4bb5f231fe5688d6d1caca19a57e086ae3ffc1e07",
+      "source": "codex:generated-agent"
+    },
+    {
+      "path": ".codex/agents/knowledge-curator.toml",
+      "sha256": "44486d3b3f5337ea0784e257f6119f754858cece15b1061bf177fdaec17a0b34",
+      "source": "codex:generated-agent"
+    },
+    {
+      "path": ".codex/agents/product-analyst.toml",
+      "sha256": "11e795a0a44c35ccc8e0bdbce2e87060a2c857bc60c71bbf1329293a57e08a78",
+      "source": "codex:generated-agent"
+    },
+    {
+      "path": ".codex/agents/qa-test-engineer.toml",
+      "sha256": "b2e065f4a3701fa5d10b318212b4cb6176ce77373026b40cc2e3926a1a5cfae1",
+      "source": "codex:generated-agent"
+    },
+    {
+      "path": ".codex/agents/run-evidence-analyst.toml",
+      "sha256": "2f5204ce514529c5a6b11da7772129bf9577eea05d118a96505cf6f163c0a5dd",
+      "source": "codex:generated-agent"
+    },
+    {
+      "path": ".codex/agents/security-auditor.toml",
+      "sha256": "484b73b68062973f89cd5591bb955ac8346a8109149d5de05080d0ec55dfc3f0",
+      "source": "codex:generated-agent"
+    },
+    {
+      "path": ".codex/agents/security-reviewer.toml",
+      "sha256": "772211342636f9f4ac709938fd0472c934c1360d49fde8c58991104d6c58604b",
+      "source": "codex:generated-agent"
+    },
+    {
+      "path": ".codex/agents/software-architect.toml",
+      "sha256": "bffedf695cf7b4a8990f534aaf3fb4450bf93dfc5a875daade41b4d4c425cae8",
+      "source": "codex:generated-agent"
+    },
+    {
+      "path": ".codex/agents/test-engineer.toml",
+      "sha256": "12c56c94cda5bfdd4c58385815f67b3405ab14d0315c98480f0ec2cda62457b3",
+      "source": "codex:generated-agent"
+    },
+    {
+      "path": ".codex/agents/web-performance-auditor.toml",
+      "sha256": "3b1f2ec5fbf72352fb4caf50ef5ca98c8348adc9783ee61eb3d9878bb16b22c3",
+      "source": "codex:generated-agent"
+    },
+    {
+      "path": ".cursor/rules/agentic-kernel.mdc",
+      "sha256": "aacc788261d7c3095ec2999e09f1f3f91a9f3416291438d830cbfe94da8582a0",
+      "source": "cursor"
+    },
+    {
+      "path": ".gemini/agents/code-reviewer.md",
+      "sha256": "8fdb4cdd8f31f73481ada0f730962f53048ff0a8d369db690dc7cb9a52ddd236",
+      "source": "gemini-cli:generated-agent"
+    },
+    {
+      "path": ".gemini/agents/directive-diff-author.md",
+      "sha256": "e99b32643e88680c66cc50973f86c7cbcb75e8b93b25fa53c7d726699da74b26",
+      "source": "gemini-cli:generated-agent"
+    },
+    {
+      "path": ".gemini/agents/implementation-engineer.md",
+      "sha256": "f9df4e87b1bfb2ad7c4127e484bffe3f4943fbae58607f831bb38dc75315097b",
+      "source": "gemini-cli:generated-agent"
+    },
+    {
+      "path": ".gemini/agents/knowledge-curator.md",
+      "sha256": "ad23644777037cce2cad5382e14f0e3eabbedec76b5516f9bb8c6014071050d2",
+      "source": "gemini-cli:generated-agent"
+    },
+    {
+      "path": ".gemini/agents/product-analyst.md",
+      "sha256": "9938c6b51a66ffb853d10bf7f7cbdc5b99f77392d54b2ee1fd9ae98a70da23ea",
+      "source": "gemini-cli:generated-agent"
+    },
+    {
+      "path": ".gemini/agents/qa-test-engineer.md",
+      "sha256": "b45130050c0fb37c9e31181518e23762ee415ed4f06930f63a6abf48de85f3eb",
+      "source": "gemini-cli:generated-agent"
+    },
+    {
+      "path": ".gemini/agents/run-evidence-analyst.md",
+      "sha256": "cbfc49af2b70c820ff5049cf6d110d3388508d426a0c1517056953487a80610c",
+      "source": "gemini-cli:generated-agent"
+    },
+    {
+      "path": ".gemini/agents/security-auditor.md",
+      "sha256": "e8d771c1e540c286c862ad6828f4ace4d04c8b3aa44c972c3603d77c4710e951",
+      "source": "gemini-cli:generated-agent"
+    },
+    {
+      "path": ".gemini/agents/security-reviewer.md",
+      "sha256": "64ec2c32cf95be4d55b7935cb3808d54c6dddc093dcdcb8f2cad759bbc34e830",
+      "source": "gemini-cli:generated-agent"
+    },
+    {
+      "path": ".gemini/agents/software-architect.md",
+      "sha256": "325e82091ef1661f905a905b5ed4b143c21f9ec53c6aeaaf4863580fb36ce294",
+      "source": "gemini-cli:generated-agent"
+    },
+    {
+      "path": ".gemini/agents/test-engineer.md",
+      "sha256": "f9adb2b491b28c0f227089666361d06ba97819021d7ca85c4d1c6912e95b77c0",
+      "source": "gemini-cli:generated-agent"
+    },
+    {
+      "path": ".gemini/agents/web-performance-auditor.md",
+      "sha256": "d3b9c5b99a984bdcee35840e39031934752cbad389fef92221db15b8d368049c",
+      "source": "gemini-cli:generated-agent"
+    },
+    {
+      "path": "AGENTS.md",
+      "sha256": "b88b76caaa04966fe2812cfbaa18a1c1507e43f9d27f02782ecf2931ba290168",
+      "source": "base"
+    },
+    {
+      "path": "CLAUDE.md",
+      "sha256": "16f92a658fb4475541ca05db707a54296a4804053d0c534d27623a978b9e003b",
+      "source": "claude-code"
+    },
+    {
+      "path": "docs/adr/README.md",
+      "sha256": "3d407126c5b4c9f2b9e73c492c3745b7fb3c8f7a83c1c44476d81e0813af1781",
+      "source": "base"
+    },
+    {
+      "path": "docs/product/README.md",
+      "sha256": "db36e27a22dd226f017a1aa0297df5abc2a8561a7e52042b31e542c11db6fcab",
+      "source": "base"
+    },
+    {
+      "path": "docs/raw/README.md",
+      "sha256": "bdc75f379347e047c0d055f929f6ded69bb2ab3551077c7bf7a6f8e63b84c3fb",
+      "source": "base"
+    },
+    {
+      "path": "docs/specs/README.md",
+      "sha256": "92506dfc13a04a20e7a60499d366be2a93228d382de6bf11de07025e2d2aa915",
+      "source": "base"
+    },
+    {
+      "path": "docs/templates/adr-template.md",
+      "sha256": "dd3aa49f677cf465752dcd1ddde4fc7ef05fb5323002cd8bef8d86006b6a8a11",
+      "source": "base"
+    },
+    {
+      "path": "docs/templates/annealing-proposal-template.md",
+      "sha256": "029014dc71e293f6ac0c5e87685c3733e4ec324269616143c9ac2d4d8c942b2c",
+      "source": "base"
+    },
+    {
+      "path": "docs/templates/prd-template.md",
+      "sha256": "82d70de6fbc209019985d6924dbe74103ff14768ee475ddafe9761459d1c4283",
+      "source": "base"
+    },
+    {
+      "path": "docs/templates/wiki-page-template.md",
+      "sha256": "d6e18ce4e1d8339cbc669566da31a99be34cb73a825ee003e5706b663e1f8d48",
+      "source": "base"
+    },
+    {
+      "path": "docs/wiki/index.md",
+      "sha256": "8e5db5c965db80f1c1af2b6f43284d1a8feb982e4bec0f080ce365f7bed6e839",
+      "source": "base"
+    },
+    {
+      "path": "docs/wiki/log.md",
+      "sha256": "97b3fc9fda65c66daceef6eeb53247778f8df7f342ea19ae2722acd176e390f7",
+      "source": "base"
+    },
+    {
+      "path": "docs/wiki/open-questions.md",
+      "sha256": "b78621100f54c85efff2eea192b8ba8daf75358db08b868a2d838c004bc753c0",
+      "source": "base"
+    },
+    {
+      "path": "docs/wiki/overview.md",
+      "sha256": "4d8cca1cb8b74f1db219fef746cfe9b1f2a4fae982267156119cbed7a11e9c54",
+      "source": "base"
+    },
+    {
+      "path": "GEMINI.md",
+      "sha256": "fde5d28f8cc3d4f7126b4d3781b234c99a6ca93da8428eeea59bec253125e825",
+      "source": "gemini-cli"
+    },
+    {
+      "path": "scaffold.yaml",
+      "sha256": "3c2ef40847e4650a6c83f1d8ee3b1de258a15ebd9bb407299e840911ebbfab59",
+      "source": "generated"
+    },
+    {
+      "path": "THIRD_PARTY_NOTICES.md",
+      "sha256": "5526352e419b6fb5e14e7502e6c6562d9dd45a6523b2d2b13e661006cbacc916",
+      "source": "base"
+    }
+  ]
+}

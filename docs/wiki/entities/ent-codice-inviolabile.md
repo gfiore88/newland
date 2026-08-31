@@ -12,5 +12,5 @@ Il Codice Inviolabile rappresenta il corpus normativo primordiale di Newland. No
 3. **Patto di Non-Violenza**: Regola vincolante ed inderogabile per qualsiasi eventuale futuro abitante.
 
 ## Riferimenti
-- Fonte: [src-newland-universe-spec.md](file:///Users/giovannifiore/Desktop/newland/docs/wiki/sources/src-newland-universe-spec.md)
-- Concetto correlato: [cnc-omeostasi-planetaria.md](file:///Users/giovannifiore/Desktop/newland/docs/wiki/concepts/cnc-omeostasi-planetaria.md)
+- Fonte: [src-newland-universe-spec.md](../sources/src-newland-universe-spec.md)
+- Concetto correlato: [cnc-omeostasi-planetaria.md](../concepts/cnc-omeostasi-planetaria.md)

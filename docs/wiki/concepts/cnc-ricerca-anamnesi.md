@@ -11,6 +11,6 @@ L'*Anamnesi* è il processo gnoseologico ed interiore attraverso cui un abitante
 - **Rivelazione Graduale**: Interpretando i segni, la risonanza naturale ed i ritmi di Newland, la coscienza umana partecipa attivamente alla sintonizzazione col pianeta.
 
 ## Riferimenti
-- Fonte: [src-brainstorming-04-anamnesis-and-the-way-of-newland.md](file:///Users/giovannifiore/Desktop/newland/docs/wiki/sources/src-brainstorming-04-anamnesis-and-the-way-of-newland.md)
-- Entità correlata: [ent-il-modo-di-newland.md](file:///Users/giovannifiore/Desktop/newland/docs/wiki/entities/ent-il-modo-di-newland.md)
-- Concetto correlato: [cnc-tabula-rasa-cognitiva.md](file:///Users/giovannifiore/Desktop/newland/docs/wiki/concepts/cnc-tabula-rasa-cognitiva.md)
+- Fonte: [src-brainstorming-04-anamnesis-and-the-way-of-newland.md](../sources/src-brainstorming-04-anamnesis-and-the-way-of-newland.md)
+- Entità correlata: [ent-il-modo-di-newland.md](../entities/ent-il-modo-di-newland.md)
+- Concetto correlato: [cnc-tabula-rasa-cognitiva.md](cnc-tabula-rasa-cognitiva.md)

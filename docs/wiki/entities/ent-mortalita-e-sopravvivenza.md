@@ -24,4 +24,4 @@ Le azioni hanno inoltre durata canonica. Il corpo continua a evolvere mentre l'a
 ## Riferimenti
 - ADR: [adr-0008-zero-static-agent-decisions.md](../../adr/adr-0008-zero-static-agent-decisions.md)
 - ADR: [adr-0016-embodied-somatic-perception-and-survival-deliberation.md](../../adr/adr-0016-embodied-somatic-perception-and-survival-deliberation.md)
-- Concetto correlato: [cnc-omeostasi-planetaria.md](file:///Users/giovannifiore/Desktop/newland/docs/wiki/concepts/cnc-omeostasi-planetaria.md)
+- Concetto correlato: [cnc-omeostasi-planetaria.md](../concepts/cnc-omeostasi-planetaria.md)

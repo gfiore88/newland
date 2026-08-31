@@ -11,6 +11,6 @@ La *Tabula Rasa Cognitiva* è lo stato della mente umana svincolata dal rumore e
 - **Relazione Diretta col Reale**: Il lavoro, la presenza corporea, le relazioni interpersonali e l'osservazione della natura avvengono in modo autentico, sintonizzato sulle dinamiche del mondo circolare.
 
 ## Riferimenti
-- Fonte: [src-brainstorming-02-primordial-amnesia-and-cognitive-forgetting.md](file:///Users/giovannifiore/Desktop/newland/docs/wiki/sources/src-brainstorming-02-primordial-amnesia-and-cognitive-forgetting.md)
-- Entità correlata: [ent-amnesia-primordiale.md](file:///Users/giovannifiore/Desktop/newland/docs/wiki/entities/ent-amnesia-primordiale.md)
-- Concetto correlato: [cnc-assenza-moneta-proprieta.md](file:///Users/giovannifiore/Desktop/newland/docs/wiki/concepts/cnc-assenza-moneta-proprieta.md)
+- Fonte: [src-brainstorming-02-primordial-amnesia-and-cognitive-forgetting.md](../sources/src-brainstorming-02-primordial-amnesia-and-cognitive-forgetting.md)
+- Entità correlata: [ent-amnesia-primordiale.md](../entities/ent-amnesia-primordiale.md)
+- Concetto correlato: [cnc-assenza-moneta-proprieta.md](cnc-assenza-moneta-proprieta.md)

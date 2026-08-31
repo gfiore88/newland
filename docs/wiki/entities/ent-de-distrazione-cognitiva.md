@@ -11,5 +11,5 @@ In Newland è assente qualsiasi rete elettromagnetica di telecomunicazione, smar
 - **Presenza Reale**: Restituzione dell'attenzione alla percezione sensoriale immediata, al pensiero profondo ed al dialogo diretto.
 
 ## Riferimenti
-- Fonte: [src-brainstorming-01-closed-world-and-anti-consumerism.md](file:///Users/giovannifiore/Desktop/newland/docs/wiki/sources/src-brainstorming-01-closed-world-and-anti-consumerism.md)
-- Entità correlata: [ent-codice-inviolabile.md](file:///Users/giovannifiore/Desktop/newland/docs/wiki/entities/ent-codice-inviolabile.md)
+- Fonte: [src-brainstorming-01-closed-world-and-anti-consumerism.md](../sources/src-brainstorming-01-closed-world-and-anti-consumerism.md)
+- Entità correlata: [ent-codice-inviolabile.md](ent-codice-inviolabile.md)

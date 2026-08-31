@@ -12,6 +12,6 @@ La *Cittadina Iniziale* è il primo micro-luogo circoscritto in cui giungono tut
 - **Ambiente Protetto**: Funge da culla iniziale per i primi abitanti, permettendo loro di stabilirsi, cooperare ed abituarsi all'Amnesia Primordiale.
 
 ## Riferimenti
-- Fonte: [src-brainstorming-06-natural-transition-initial-settlement-and-progressive-exploration.md](file:///Users/giovannifiore/Desktop/newland/docs/wiki/sources/src-brainstorming-06-natural-transition-initial-settlement-and-progressive-exploration.md)
-- Entità correlata: [ent-topologia-circolare.md](file:///Users/giovannifiore/Desktop/newland/docs/wiki/entities/ent-topologia-circolare.md)
-- Concetto correlato: [cnc-esplorazione-emergente.md](file:///Users/giovannifiore/Desktop/newland/docs/wiki/concepts/cnc-esplorazione-emergente.md)
+- Fonte: [src-brainstorming-06-natural-transition-initial-settlement-and-progressive-exploration.md](../sources/src-brainstorming-06-natural-transition-initial-settlement-and-progressive-exploration.md)
+- Entità correlata: [ent-topologia-circolare.md](ent-topologia-circolare.md)
+- Concetto correlato: [cnc-esplorazione-emergente.md](../concepts/cnc-esplorazione-emergente.md)

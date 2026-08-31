@@ -12,6 +12,6 @@ L'*Architettura Rurale* di Newland caratterizza le abitazioni e le strutture del
 - **Spazi Comunitari**: Presenza di focolari aperti, stalle comuni, pozzi e laboratori artigianali privi di macchinari complessi.
 
 ## Riferimenti
-- Fonte: [src-brainstorming-07-primordial-conflict-grim-welcome-and-rural-architecture.md](file:///Users/giovannifiore/Desktop/newland/docs/wiki/sources/src-brainstorming-07-primordial-conflict-grim-welcome-and-rural-architecture.md)
-- Entità correlata: [ent-la-cittadina-iniziale.md](file:///Users/giovannifiore/Desktop/newland/docs/wiki/entities/ent-la-cittadina-iniziale.md)
-- Concetto correlato: [cnc-assenza-moneta-proprieta.md](file:///Users/giovannifiore/Desktop/newland/docs/wiki/concepts/cnc-assenza-moneta-proprieta.md)
+- Fonte: [src-brainstorming-07-primordial-conflict-grim-welcome-and-rural-architecture.md](../sources/src-brainstorming-07-primordial-conflict-grim-welcome-and-rural-architecture.md)
+- Entità correlata: [ent-la-cittadina-iniziale.md](ent-la-cittadina-iniziale.md)
+- Concetto correlato: [cnc-assenza-moneta-proprieta.md](../concepts/cnc-assenza-moneta-proprieta.md)

@@ -11,5 +11,5 @@ $$S(t) = 100 \times \left( 1 - \frac{|\Delta O_2(t)| + |\Delta CO_2(t)| + P(t)}{
 Il sistema si mantiene al $100\%$ di stabilità termodinamica ed ecologica.
 
 ## Riferimenti
-- Fonte: [src-newland-universe-spec.md](file:///Users/giovannifiore/Desktop/newland/docs/wiki/sources/src-newland-universe-spec.md)
-- Entità correlata: [ent-matrice-fisica.md](file:///Users/giovannifiore/Desktop/newland/docs/wiki/entities/ent-matrice-fisica.md)
+- Fonte: [src-newland-universe-spec.md](../sources/src-newland-universe-spec.md)
+- Entità correlata: [ent-matrice-fisica.md](../entities/ent-matrice-fisica.md)

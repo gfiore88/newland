@@ -11,6 +11,6 @@ L'Amnesia Primordiale è il fenomeno per cui qualsiasi abitante o coscienza pres
 2. **Naturalezza della Vita**: Il superamento del consumismo non richiede sforzo morale o repressione, poiché non vi è alcuna tentazione o ricordo di tali modelli.
 
 ## Riferimenti
-- Fonte: [src-brainstorming-02-primordial-amnesia-and-cognitive-forgetting.md](file:///Users/giovannifiore/Desktop/newland/docs/wiki/sources/src-brainstorming-02-primordial-amnesia-and-cognitive-forgetting.md)
-- Concetto correlato: [cnc-tabula-rasa-cognitiva.md](file:///Users/giovannifiore/Desktop/newland/docs/wiki/concepts/cnc-tabula-rasa-cognitiva.md)
-- Entità correlata: [ent-de-distrazione-cognitiva.md](file:///Users/giovannifiore/Desktop/newland/docs/wiki/entities/ent-de-distrazione-cognitiva.md)
+- Fonte: [src-brainstorming-02-primordial-amnesia-and-cognitive-forgetting.md](../sources/src-brainstorming-02-primordial-amnesia-and-cognitive-forgetting.md)
+- Concetto correlato: [cnc-tabula-rasa-cognitiva.md](../concepts/cnc-tabula-rasa-cognitiva.md)
+- Entità correlata: [ent-de-distrazione-cognitiva.md](ent-de-distrazione-cognitiva.md)

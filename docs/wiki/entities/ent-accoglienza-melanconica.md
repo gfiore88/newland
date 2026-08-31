@@ -12,6 +12,6 @@ L'*Accoglienza Melanconica* descrive l'atteggiamento dei Newlander residenti di 
 - **Silenzio e Sintonizzazione**: L'incontro iniziale è caratterizzato da sguardi pesanti, muto sostegno ed integrazione progressiva nella vita rurale.
 
 ## Riferimenti
-- Fonte: [src-brainstorming-07-primordial-conflict-grim-welcome-and-rural-architecture.md](file:///Users/giovannifiore/Desktop/newland/docs/wiki/sources/src-brainstorming-07-primordial-conflict-grim-welcome-and-rural-architecture.md)
-- Entità correlata: [ent-la-cittadina-iniziale.md](file:///Users/giovannifiore/Desktop/newland/docs/wiki/entities/ent-la-cittadina-iniziale.md)
-- Concetto correlato: [cnc-scelta-del-presente.md](file:///Users/giovannifiore/Desktop/newland/docs/wiki/concepts/cnc-scelta-del-presente.md)
+- Fonte: [src-brainstorming-07-primordial-conflict-grim-welcome-and-rural-architecture.md](../sources/src-brainstorming-07-primordial-conflict-grim-welcome-and-rural-architecture.md)
+- Entità correlata: [ent-la-cittadina-iniziale.md](ent-la-cittadina-iniziale.md)
+- Concetto correlato: [cnc-scelta-del-presente.md](../concepts/cnc-scelta-del-presente.md)

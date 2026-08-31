@@ -13,6 +13,6 @@ In Newland esiste una dualità psicologica fondamentale di fronte all'Amnesia Pr
 Nessuna delle due scelte è giudicata superiore. La scelta di "vivere senza capire" è una risposta legittima, pacifica ed armonica con la Tabula Rasa di Newland.
 
 ## Riferimenti
-- Fonte: [src-brainstorming-05-subjective-ways-flashbacks-and-the-choice-to-just-live.md](file:///Users/giovannifiore/Desktop/newland/docs/wiki/sources/src-brainstorming-05-subjective-ways-flashbacks-and-the-choice-to-just-live.md)
-- Concetto correlato: [cnc-tabula-rasa-cognitiva.md](file:///Users/giovannifiore/Desktop/newland/docs/wiki/concepts/cnc-tabula-rasa-cognitiva.md)
-- Concetto correlato: [cnc-ricerca-anamnesi.md](file:///Users/giovannifiore/Desktop/newland/docs/wiki/concepts/cnc-ricerca-anamnesi.md)
+- Fonte: [src-brainstorming-05-subjective-ways-flashbacks-and-the-choice-to-just-live.md](../sources/src-brainstorming-05-subjective-ways-flashbacks-and-the-choice-to-just-live.md)
+- Concetto correlato: [cnc-tabula-rasa-cognitiva.md](cnc-tabula-rasa-cognitiva.md)
+- Concetto correlato: [cnc-ricerca-anamnesi.md](cnc-ricerca-anamnesi.md)

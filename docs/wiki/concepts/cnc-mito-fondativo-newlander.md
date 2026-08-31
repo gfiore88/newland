@@ -12,6 +12,6 @@ Il *Mito Fondativo* costituisce la matrice di identità collettiva della prima g
 - **Consapevolezza della Custodia**: I Newlander sanno di trovarsi in un mondo circolare e perfetto, destinato ad essere preservato.
 
 ## Riferimenti
-- Fonte: [src-brainstorming-03-memory-of-arrival.md](file:///Users/giovannifiore/Desktop/newland/docs/wiki/sources/src-brainstorming-03-memory-of-arrival.md)
-- Entità correlata: [ent-memoria-dell-arrivo.md](file:///Users/giovannifiore/Desktop/newland/docs/wiki/entities/ent-memoria-dell-arrivo.md)
-- Concetto correlato: [cnc-tabula-rasa-cognitiva.md](file:///Users/giovannifiore/Desktop/newland/docs/wiki/concepts/cnc-tabula-rasa-cognitiva.md)
+- Fonte: [src-brainstorming-03-memory-of-arrival.md](../sources/src-brainstorming-03-memory-of-arrival.md)
+- Entità correlata: [ent-memoria-dell-arrivo.md](../entities/ent-memoria-dell-arrivo.md)
+- Concetto correlato: [cnc-tabula-rasa-cognitiva.md](cnc-tabula-rasa-cognitiva.md)
