@@ -4,6 +4,16 @@ Registro cronologico append-only delle attività di Ingest, Query e Lint della w
 
 ---
 
+## [2026-08-31] adr | Approvazione ADR-0025 - Coerenza della lingua nativa
+- Giovanni Fiore ha approvato esplicitamente ADR-0025.
+- Autorizzata l'implementazione del gate di validazione linguistica locale conservativa, parametrizzazione prompt d'arrivo e cognitivi, e test multilingua (IT, ES, AR, EN).
+
+## [2026-08-13] adr | Proposta ADR-0025 - Coerenza della lingua nativa
+- Diagnosticato Elia: `native_language=it` e sola proficiency italiana sono corretti nel log canonico.
+- Separata la causa: il generatore d'arrivo non valida la lingua e il prompt cognitivo la vincola soltanto nel dialogo, non nei campi mentali liberi.
+- Proposto un contratto dinamico sulla lingua nativa con validazione locale conservativa, repair generativo e nessuna traduzione o riscrittura retroattiva.
+- L'implementazione attende approvazione umana esplicita secondo la direttiva ADR del progetto.
+
 ## [2026-08-13] adr | Proposta ADR-0024 - Selective attention predefinita
 - Proposto di rendere l'attenzione selettiva il default coerente di `newland run` e `newland live`.
 - Previsto `--full-context` come opt-out diagnostico esplicito e mantenuto `--selective-attention` come alias compatibile.

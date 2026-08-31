@@ -80,6 +80,7 @@
 - [adr-0022-grounded-non-interactive-silent-chronicler.md](adr/adr-0022-grounded-non-interactive-silent-chronicler.md) - *ADR-0022 accettato: Cronista fuori campo, event-first, senza agency e con grounding deterministico.*
 - [adr-0023-terminal-reflective-attention-contract.md](adr/adr-0023-terminal-reflective-attention-contract.md) - *ADR-0023 approvato: L3 decision-only, accounting dei cicli e canary coerente col budget.*
 - [adr-0024-selective-attention-default-with-full-context-opt-out.md](adr/adr-0024-selective-attention-default-with-full-context-opt-out.md) - *ADR-0024 approvato: attenzione selettiva predefinita con rollback `--full-context`.*
+- [adr-0025-native-language-coherence-for-character-authored-state.md](adr/adr-0025-native-language-coherence-for-character-authored-state.md) - *ADR-0025 accettato: coerenza linguistica locale per identità e stato mentale generativi.*
 
 ---
 
