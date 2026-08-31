@@ -19,7 +19,7 @@ class LiveCloudModelPolicy:
 
 
 LIVE_CLOUD_MODEL_POLICIES = {
-    "qwen-flash-character": LiveCloudModelPolicy(250_000, True),
+    "qwen-flash-character": LiveCloudModelPolicy(2_000_000, True),
     "qwen-plus-character": LiveCloudModelPolicy(200_000, False),
     "qwen3-32b": LiveCloudModelPolicy(200_000, False),
 }

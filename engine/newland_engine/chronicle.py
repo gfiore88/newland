@@ -12,6 +12,7 @@ from urllib.error import URLError
 from urllib.request import Request, urlopen
 from uuid import uuid4
 
+from .cognition.configuration import validate_alibaba_endpoint
 from .event_store import EventStore
 from .models import EventEnvelope
 from .projections import world_projection
@@ -332,11 +333,14 @@ class ChronicleStore:
         except sqlite3.OperationalError:
             row = None
         if row is None:
-            row = self.connection.execute(
-                "SELECT COALESCE(MAX(through_sequence), 0) AS sequence "
-                "FROM chronicle_entries"
-            ).fetchone()
-        return int(row["sequence"])
+            try:
+                row = self.connection.execute(
+                    "SELECT COALESCE(MAX(through_sequence), 0) AS sequence "
+                    "FROM chronicle_entries"
+                ).fetchone()
+            except sqlite3.OperationalError:
+                return 0
+        return int(row["sequence"]) if row else 0
 
     def _advance_source_sequence(self, through_sequence: int) -> None:
         self.connection.execute(
@@ -603,11 +607,11 @@ class OllamaChronicler:
             "L'elenco non è una storia completa: non affermare che "
             "qualcosa non sia accaduto soltanto perché non compare negli eventi. Gli eventi "
             "contengono già tutti i nomi e le entità accessibili: non ampliare il cast o "
-            "il mondo. Dividi la voce in brevi passaggi; "
-            "Evita frasi grammaticalmente negative, salvo quando un evento citato registra "
-            "esplicitamente un rifiuto o un diniego. "
-            "per ogni passaggio cita tutti e soli gli event_id che sostengono ogni sua "
-            "affermazione. "
+            "il mondo. Dividi la voce in brevi passaggi. "
+            "DIVIETO ASSOLUTO DI NEGAZIONI: Non usare mai parole come «non», «nessuno», «senza», «mai», "
+            "«assenza», salvo quando un evento citato registra esplicitamente un'azione rifiutata. "
+            "FORMATO DEI SOURCE_EVENT_IDS: In «source_event_ids» inserisci esclusivamente i valori "
+            "del campo «event_id» degli eventi forniti. Non inserire mai nomi di attività, luoghi o identificatori di entità. "
             "Prima di rispondere, elimina autonomamente qualsiasi frase non sostenuta. "
             "Restituisci soltanto il JSON richiesto."
         )
@@ -726,6 +730,303 @@ class OllamaChronicler:
                 },
             },
         }
+
+
+def _clean_json_text(text: str) -> str:
+    cleaned = text.strip()
+    if cleaned.startswith("```"):
+        cleaned = re.sub(r"^```(?:json)?\s*", "", cleaned)
+        cleaned = re.sub(r"\s*```$", "", cleaned)
+    return cleaned.strip()
+
+
+def _open_json(request: Request, timeout: float) -> dict[str, Any]:
+    with urlopen(request, timeout=timeout) as response:
+        return json.loads(response.read().decode("utf-8"))
+
+
+class DashScopeChronicler:
+    def __init__(
+        self,
+        model: str = "qwen-flash-character",
+        api_key: str = "",
+        base_url: str = "https://dashscope-intl.aliyuncs.com/compatible-mode/v1",
+        timeout_seconds: float = 60.0,
+        max_attempts: int = 2,
+        ledger: Any = None,
+        requester: Any = None,
+    ) -> None:
+        validate_alibaba_endpoint(base_url)
+        if not api_key.strip():
+            raise ValueError("DashScope chronicler requires an API key")
+        self.model = model
+        self.api_key = api_key
+        self.base_url = base_url.rstrip("/")
+        self.timeout_seconds = timeout_seconds
+        self.max_attempts = max_attempts
+        self.ledger = ledger
+        self.requester = requester or _open_json
+
+    def narrate(self, context: ChronicleContext) -> ChronicleEntry:
+        if not context.events:
+            raise ValueError("chronicler requires at least one event")
+        inference_id = str(uuid4())
+        contract_example = (
+            '{\n'
+            '  "title": "Titolo breve del capitolo",\n'
+            '  "passages": [\n'
+            '    {\n'
+            '      "text": "Frase descrittiva del fatto al presente indicativo.",\n'
+            '      "source_event_ids": ["uuid-event-id"]\n'
+            '    }\n'
+            '  ]\n'
+            '}'
+        )
+        rule_instructions = (
+            "REGOLE CRUCIALI:\n"
+            "1. Usa esclusivamente il presente indicativo (es. arriva, si sposta, raccoglie).\n"
+            "2. Non usare mai parole di negazione o assenza (non, senza, nessuno, mai).\n"
+            "3. Non aggiungere aggettivi ambientali inventati (come silenzioso, calmo, deserto) a meno che non siano scritti letteralmente nel payload dell'evento citato.\n"
+            "4. Se citi un passaggio, inserisci in source_event_ids solo gli event_id che contengono letteralmente quelle informazioni nel loro payload.\n\n"
+            f"STRUTTURA JSON OBBLIGATORIA (restituisci SOLO questo JSON):\n{contract_example}"
+        )
+        messages = [
+            {
+                "role": "system",
+                "content": (
+                    f"{OllamaChronicler._system_prompt()}\n\n{rule_instructions}"
+                ),
+            },
+            {
+                "role": "user",
+                "content": json.dumps(
+                    {
+                        "events": [
+                            narrative_event_projection(event, context.world)
+                            for event in context.events
+                        ],
+                    },
+                    ensure_ascii=False,
+                ),
+            },
+        ]
+        valid_event_ids = {event.event_id for event in context.events}
+        failures: list[dict[str, str]] = []
+        for attempt in range(1, self.max_attempts + 1):
+            try:
+                raw_content = self._request(
+                    messages,
+                    schema=OllamaChronicler._schema(),
+                    temperature=0.35,
+                )
+                parsed = json.loads(_clean_json_text(raw_content))
+                OllamaChronicler._validate_passage_claims(
+                    str(parsed["title"]), list(context.events)
+                )
+                passages = tuple(parsed["passages"])
+                passage_sources: set[str] = set()
+                prose_parts: list[str] = []
+                for passage in passages:
+                    text = str(passage["text"]).strip()
+                    source_ids = tuple(passage["source_event_ids"])
+                    if not text or not source_ids:
+                        raise ValueError(
+                            "each chronicle passage requires text and source events"
+                        )
+                    unknown = set(source_ids) - valid_event_ids
+                    if unknown:
+                        raise ValueError(
+                            f"chronicle references unknown events: {sorted(unknown)}"
+                        )
+                    cited_events = [
+                        event
+                        for event in context.events
+                        if event.event_id in source_ids
+                    ]
+                    OllamaChronicler._validate_passage_claims(text, cited_events)
+                    prose_parts.append(text)
+                    passage_sources.update(source_ids)
+                source_event_ids = tuple(
+                    event.event_id
+                    for event in context.events
+                    if event.event_id in passage_sources
+                )
+                first = context.events[0]
+                last = context.events[-1]
+                if first.sequence is None or last.sequence is None:
+                    raise ValueError("chronicle requires persisted source events")
+                self._review_grounding(context, str(parsed["title"]), passages)
+                return ChronicleEntry(
+                    from_sequence=first.sequence,
+                    through_sequence=last.sequence,
+                    world_tick=last.world_tick,
+                    world_time=last.world_time,
+                    title=str(parsed["title"]),
+                    prose="\n\n".join(prose_parts),
+                    source_event_ids=source_event_ids,
+                    provider="dashscope",
+                    model=self.model,
+                    inference_id=inference_id,
+                    attempts=attempt,
+                )
+            except (
+                RuntimeError,
+                TypeError,
+                ValueError,
+                KeyError,
+                json.JSONDecodeError,
+            ) as error:
+                failures.append({"model": self.model, "error": str(error)})
+                messages.extend(
+                    [
+                        {"role": "assistant", "content": locals().get("content", "")},
+                        {
+                            "role": "user",
+                            "content": (
+                                "La voce precedente non era valida: "
+                                f"{error}. Riscrivi usando soltanto gli eventi forniti "
+                                "e restituisci esclusivamente il JSON richiesto."
+                            ),
+                        },
+                    ]
+                )
+        raise ChronicleUnavailable(failures)
+
+    def _review_grounding(
+        self,
+        context: ChronicleContext,
+        title: str,
+        passages: tuple[dict[str, Any], ...],
+    ) -> None:
+        review_schema_json = json.dumps(
+            OllamaChronicler._review_schema(), ensure_ascii=False
+        )
+        review_messages = [
+            {
+                "role": "system",
+                "content": (
+                    "Sei il revisore fattuale del Diario di Newland. Verifica con severità "
+                    "che ogni affermazione della bozza sia direttamente sostenuta dagli eventi "
+                    "citati. Rifiuta inferenze su assenze, cause, possibilità future, conoscenza "
+                    "o ignoranza, motivazioni e stati interiori non espliciti. Anche una sola "
+                    "affermazione non sostenuta rende supported=false. Non riscrivere la bozza.\n\n"
+                    f"STRUTTURA JSON OBBLIGATORIA:\n{review_schema_json}"
+                ),
+            },
+            {
+                "role": "user",
+                "content": json.dumps(
+                    {
+                        "events": [
+                            narrative_event_projection(event, context.world)
+                            for event in context.events
+                        ],
+                        "draft": {"title": title, "passages": passages},
+                    },
+                    ensure_ascii=False,
+                ),
+            },
+        ]
+        review = json.loads(
+            self._request(
+                review_messages,
+                schema=OllamaChronicler._review_schema(),
+                temperature=0.05,
+            )
+        )
+        if review["supported"] is not True:
+            issues = review.get("issues", [])
+            raise ValueError(f"chronicle grounding review failed: {issues}")
+
+    def _request(
+        self,
+        messages: list[dict[str, str]],
+        *,
+        schema: dict[str, Any],
+        temperature: float,
+    ) -> str:
+        payload = {
+            "model": self.model,
+            "messages": messages,
+            "temperature": temperature,
+            "response_format": {
+                "type": "json_object",
+            },
+        }
+        req = Request(
+            f"{self.base_url}/chat/completions",
+            data=json.dumps(payload).encode("utf-8"),
+            headers={
+                "Content-Type": "application/json",
+                "Authorization": f"Bearer {self.api_key}",
+            },
+            method="POST",
+        )
+        try:
+            body = self.requester(req, timeout=self.timeout_seconds)
+            choices = body.get("choices", [])
+            if not choices:
+                raise RuntimeError("DashScope chronicle returned no choices")
+            return str(choices[0]["message"]["content"])
+        except (
+            OSError,
+            URLError,
+            TimeoutError,
+            KeyError,
+            TypeError,
+            json.JSONDecodeError,
+        ) as error:
+            raise RuntimeError(
+                f"DashScope chronicle inference failed: {error}"
+            ) from error
+
+
+def build_chronicler_pool(
+    model_specs: Iterable[str],
+    *,
+    api_key: str = "",
+    base_url: str = "https://dashscope-intl.aliyuncs.com/compatible-mode/v1",
+    dashscope_requester: Any = None,
+    ollama_endpoint: str = "http://127.0.0.1:11434/api/chat",
+    timeout_seconds: float = 120.0,
+) -> ChroniclerProvider:
+    providers: list[ChroniclerProvider] = []
+    for spec_str in model_specs:
+        normalized = spec_str.strip()
+        if not normalized:
+            continue
+        if normalized.startswith("dashscope:"):
+            model = normalized[len("dashscope:") :].strip()
+            if api_key:
+                providers.append(
+                    DashScopeChronicler(
+                        model=model,
+                        api_key=api_key,
+                        base_url=base_url,
+                        timeout_seconds=min(timeout_seconds, 60.0),
+                        requester=dashscope_requester,
+                    )
+                )
+        elif normalized.startswith("ollama:"):
+            model = normalized[len("ollama:") :].strip()
+            providers.append(
+                OllamaChronicler(
+                    model=model,
+                    endpoint=ollama_endpoint,
+                    timeout_seconds=timeout_seconds,
+                )
+            )
+        else:
+            providers.append(
+                OllamaChronicler(
+                    model=normalized,
+                    endpoint=ollama_endpoint,
+                    timeout_seconds=timeout_seconds,
+                )
+            )
+    if not providers:
+        providers.append(OllamaChronicler(model="qwen2.5:latest"))
+    return GenerativeChroniclerPool(providers)
 
 
 class GenerativeChroniclerPool:

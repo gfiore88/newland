@@ -4,14 +4,20 @@
   "format_version": 1,
   "metrics": {
     "dashscope:qwen-flash-character": {
-      "first_attempt_valid": 3,
-      "observations": 9,
-      "token_observations": 5,
-      "total_tokens": 20577
+      "first_attempt_valid": 24,
+      "observations": 57,
+      "token_observations": 26,
+      "total_tokens": 112858
     },
     "ollama:qwen2.5:3b": {
-      "first_attempt_valid": 1,
-      "observations": 3,
+      "first_attempt_valid": 11,
+      "observations": 31,
+      "token_observations": 0,
+      "total_tokens": 0
+    },
+    "ollama:qwen2.5:latest": {
+      "first_attempt_valid": 12,
+      "observations": 28,
       "token_observations": 0,
       "total_tokens": 0
     }

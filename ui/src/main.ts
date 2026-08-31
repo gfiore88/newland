@@ -722,7 +722,7 @@ function renderMentePrivata(snapshot: ObserverSnapshot, agentId: string): void {
         return `
           <div class="belief-card">
             <p class="eyebrow violet mb-2">CREDENZA ATTIVA</p>
-            <h2 class="belief-h">${escapeHtml(content.slice(0, 80))}</h2>
+            <h2 class="belief-h">${escapeHtml(content)}</h2>
             <div class="belief-stats mt-3">
               <div>
                 <div class="b-stat-label">Fiducia</div>
@@ -774,7 +774,7 @@ function renderMentePrivata(snapshot: ObserverSnapshot, agentId: string): void {
       const confidence = typeof b === "object" && b !== null && typeof b["confidence"] === "number" ? (b["confidence"] as number) : UI_CONSTANTS.BELIEF_FALLBACK_CONFIDENCE;
       return `<div class="belief-card">
         <p class="eyebrow violet mb-2">CREDENZA</p>
-        <h3 class="serif-md mb-2">${escapeHtml(content.slice(0, 120))}</h3>
+        <h3 class="serif-md mb-2">${escapeHtml(content)}</h3>
         <div class="confidence-bar"><div class="confidence-bar-track"><div class="confidence-bar-fill" style="width:${Math.round(confidence * 100)}%"></div></div><span class="ml-2 text-sm violet">${Math.round(confidence * 100)}%</span></div>
       </div>`;
     }).join("") || `<p class="muted text-sm">Nessuna credenza.</p>`;
@@ -792,7 +792,7 @@ function renderMentePrivata(snapshot: ObserverSnapshot, agentId: string): void {
         const d = data as Record<string, unknown>;
         return `<div class="pm-card">
           <h4 class="card-h">${escapeHtml(otherName)}</h4>
-          <pre class="text-xs muted" style="white-space:pre-wrap">${escapeHtml(JSON.stringify(d, null, 2).slice(0, 300))}</pre>
+          <pre class="text-xs muted" style="white-space:pre-wrap">${escapeHtml(JSON.stringify(d, null, 2))}</pre>
         </div>`;
       }).join("");
     }
@@ -854,7 +854,7 @@ function renderMemories(container: HTMLElement, memories: Memory[], limit: numbe
       </div>
       <div class="mem-body">
         <div class="mem-h">${escapeHtml(mem.event_type)}</div>
-        <p class="mem-quote">"${escapeHtml(mem.summary.slice(0, 100))}"</p>
+        <p class="mem-quote">"${escapeHtml(mem.summary)}"</p>
         ${mem.location ? `<span class="tag text-xs mt-1">${escapeHtml(displayName(mem.location))}</span>` : ""}
       </div>
       <div class="mem-dots">

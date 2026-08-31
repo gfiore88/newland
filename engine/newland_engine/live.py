@@ -10,8 +10,10 @@ from .chronicle import (
     ChronicleUnavailable,
     ChronicleWorker,
     ChroniclerProvider,
+    DashScopeChronicler,
     GenerativeChroniclerPool,
     OllamaChronicler,
+    build_chronicler_pool,
     default_chronicle_path,
 )
 from .cognition import (
@@ -133,8 +135,11 @@ class LiveSupervisor:
             )
             cognition = self.configured_cognition.cognition
         if chronicler is None:
-            chronicler = GenerativeChroniclerPool(
-                [OllamaChronicler(model=model) for model in self.chronicle_models]
+            chronicler = build_chronicler_pool(
+                self.chronicle_models,
+                api_key=dashscope_api_key,
+                base_url=dashscope_base_url,
+                dashscope_requester=dashscope_requester,
             )
         self.cognition = AdmittedCognition(cognition, self.admission)
         self.chronicler = AdmittedChronicler(chronicler, self.admission)
