@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "kitVersion": "0.18.0",
+  "kitVersion": "0.19.0",
   "runtimes": [
     "antigravity",
     "claude-code",
@@ -228,7 +228,7 @@
     },
     {
       "path": ".agents/skills/bootstrap-agentic-repository/SKILL.md",
-      "sha256": "b5db67e5453b8160be84049c93ec7b9fec9e508f60c1776a51ebf46a5b6d9553",
+      "sha256": "6a4e66f82e5dd62a22f0ee065edd7979e126f4721b1afcc25d72277bf7cb7839",
       "source": "kernel-skill"
     },
     {
@@ -278,7 +278,7 @@
     },
     {
       "path": ".agents/skills/curate-project-knowledge/SKILL.md",
-      "sha256": "2c5b8ebff15d24ac6f06cd835317f61fab9d4d632d5681f27608f925638b1f5b",
+      "sha256": "10d80f4aa759c3135b6f4d4065982aecd7341b3306ce04244d4ca4f61ef598d3",
       "source": "kernel-skill"
     },
     {
@@ -318,12 +318,12 @@
     },
     {
       "path": ".agents/skills/govern-development-task/references/decision-gates.md",
-      "sha256": "68ea2eb6d8790e77cb2a7c9558be0b40ca92a860422176121eeeea338960640b",
+      "sha256": "5b2295a749cabac6c6f31b0dfdf89a3fa5f12fd9c6a17ac51a8b6e6b91cd12f4",
       "source": "kernel-skill"
     },
     {
       "path": ".agents/skills/govern-development-task/SKILL.md",
-      "sha256": "59549a312917baeb51ec09d212bd6025b7f9e1a1623a39073aa9b6d8d9040c88",
+      "sha256": "8790aa0bad41e6a66c8af0ac0fe1589567663b7aeae5438a5ae9931bb55cbf03",
       "source": "kernel-skill"
     },
     {
@@ -473,12 +473,12 @@
     },
     {
       "path": ".agents/workflows/knowledge-lint.md",
-      "sha256": "93650bd4cc1e87e94a04d06b2b93d9b82678c400aca9d4e33976c95bfcc790b0",
+      "sha256": "c6fa94f7169587cf7e5174e9dd466e1defdb321054280d1fb66da699d0a87a3f",
       "source": "base"
     },
     {
       "path": ".agents/workflows/task-lifecycle.md",
-      "sha256": "9d400351dfb788698ce41b0558d4dcd890b40f13fd6b14f9bdfc0860d029e6a9",
+      "sha256": "0def0314f1295045574635ad5970bfd6625fc37f519862f6ee6fd36a92754884",
       "source": "base"
     },
     {
@@ -638,7 +638,7 @@
     },
     {
       "path": "AGENTS.md",
-      "sha256": "729505ee94db7be48817616ce55478cd0a8236c1b180e9c21e6afe02593d7834",
+      "sha256": "b4cd7c309e3827c1941218754da43b72a6db84645b248e9daea9f64bd102eca6",
       "source": "base"
     },
     {
