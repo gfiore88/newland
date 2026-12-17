@@ -19,4 +19,3 @@ Extract the final outcome, failures, retries, avoidable steps, tool misuse, rele
 ```
 
 Proceed is `Yes` only for `Agent Method`. Do not request or expose hidden chain-of-thought and do not edit any directive.
-

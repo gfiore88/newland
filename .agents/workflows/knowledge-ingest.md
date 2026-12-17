@@ -9,4 +9,3 @@
 7. Update `docs/wiki/index.md` with a one-line description and source count when useful.
 8. Append `## [YYYY-MM-DD] ingest | <source>` to `docs/wiki/log.md` with paths and key changes.
 9. Run the knowledge lint workflow and report remaining gaps.
-

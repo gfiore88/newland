@@ -5,4 +5,3 @@
 - Dependency, permission, network, and policy changes require proportionate review.
 - Self-annealing may not expand authority or weaken safeguards without explicit approval.
 - Record safe metadata pointing to protected systems instead of copying sensitive content.
-

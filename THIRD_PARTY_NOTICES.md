@@ -8,4 +8,3 @@ The generated repository includes unmodified or separately identified material f
 - Governed Agent Self-Annealing, adapted from the public pattern gist by gfiore88.
 
 Exact upstream revisions are recorded in `.agents/sources.lock.json`. Imported upstream files retain their original front matter and remain subject to their source licenses.
-

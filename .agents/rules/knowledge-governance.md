@@ -5,4 +5,3 @@
 - Wiki pages synthesize rather than merely duplicate source text.
 - Ingest, query-derived synthesis, and lint operations update the chronological log.
 - Broken links, orphans, contradictions, stale assumptions, and raw backlog are defects to report.
-

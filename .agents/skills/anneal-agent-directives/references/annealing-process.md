@@ -66,4 +66,3 @@ Only for `Agent Method`, return:
 - status `PENDING`.
 
 The proponent may not change the status to approved. After human approval, a separate implementation step applies the diff, regenerates adapters, validates them, and compares a representative future run.
-

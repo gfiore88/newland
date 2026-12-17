@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "kitVersion": "0.19.0",
+  "kitVersion": "0.20.0",
   "runtimes": [
     "antigravity",
     "claude-code",
@@ -18,27 +18,27 @@
     },
     {
       "path": ".agents/agents/directive-diff-author.md",
-      "sha256": "e6abee1b982bb79f0d2fe99c40c44541873e4ba42a5508d671bf41cb2af93493",
+      "sha256": "cd789c9908aeb05743ee95e49bdcd260eb3d0ac4c4795228d67d4c47775f9515",
       "source": "base"
     },
     {
       "path": ".agents/agents/implementation-engineer.md",
-      "sha256": "2209802508de562e5ce28850fcb9051038d341143bc31b5ef2d6065bf4add375",
+      "sha256": "21c572e8048b621e3ec7c84d405697c3147139cba10bcc4072f201e3d3ceb174",
       "source": "base"
     },
     {
       "path": ".agents/agents/knowledge-curator.md",
-      "sha256": "cc37931c068b7fccf380ae990b816094cf6d3cf270cdb7762d940c2a150f3996",
+      "sha256": "d0d8327d1a1a2d216e1890fd11526efd07101e398e9e89cf6d0568b9a062bdad",
       "source": "base"
     },
     {
       "path": ".agents/agents/product-analyst.md",
-      "sha256": "4b9419e451168fc5a492fbb17d427d0ce74a51f179900d1e748a7dc6a7a1534a",
+      "sha256": "4d040de640ce6d4490c1f0f6564fe0111ec661944e0f61429f7468cdefcbb61e",
       "source": "base"
     },
     {
       "path": ".agents/agents/run-evidence-analyst.md",
-      "sha256": "838bc4c46c758eb08cc7cb11c10b7bf1cc4ab1525a87dad37d456591c4e728a1",
+      "sha256": "4a1006873ccc58811194819110bc64f8cafa6f917536b6de0161cd49358a39ca",
       "source": "base"
     },
     {
@@ -63,12 +63,12 @@
     },
     {
       "path": ".agents/annealing/proposals/README.md",
-      "sha256": "7c0399c4209a02f4b92c607feb07a023491c2962a678b1f77c719cbf83f8ab57",
+      "sha256": "3dbd3e05eb3045b29befd00108403fef04bb1bece5f6792d61aeb7bcdaabe8f8",
       "source": "base"
     },
     {
       "path": ".agents/annealing/runs/README.md",
-      "sha256": "618bce080149c6a1f690c4ff76162c02daf4b49381b95f647645384ebf1e88f5",
+      "sha256": "daea20290c48b172bd9eb55caa49a1d08980e3abc6b8c0a6910a6957a94d42c6",
       "source": "base"
     },
     {
@@ -133,12 +133,12 @@
     },
     {
       "path": ".agents/prompts/analyze-agent-run.prompt.md",
-      "sha256": "52e58d4b2de07e6d1f5be182c76ad4f1a94a098df1a3f7d92f19f6c44f7e5f7a",
+      "sha256": "575bbdb117106ccc1e09893c493fa5aae6a1d150c198c82e2b940034438eec46",
       "source": "base"
     },
     {
       "path": ".agents/prompts/propose-agent-improvement.prompt.md",
-      "sha256": "67e0b7b914780e2e3de38d4e0c8543a9dee455d1e572bf7d17ded8f5b2ad11ce",
+      "sha256": "87cea6d6003ad8d11f9d0c35323475246270d666a7adb38ff9e23e52a179f669",
       "source": "base"
     },
     {
@@ -188,12 +188,12 @@
     },
     {
       "path": ".agents/rules/knowledge-governance.md",
-      "sha256": "1c7f7ade78acb43286416b3d084ccf3c8efea7b1cfaf5e14ea22f9dd7cb7033c",
+      "sha256": "997ba0a001cb7c1bd3cd154a0b6324f300c431361495a4f1bd7e990afed287ad",
       "source": "base"
     },
     {
       "path": ".agents/rules/security-and-privacy.md",
-      "sha256": "dc1c9c77072f245f8012ab7739594f4a0fd54cf64ed9d7f5054c8d4a7ba557ae",
+      "sha256": "2c92e800d478803aae7d35f9b3ddc319a59a190333194f7923ac6992f98d8dd1",
       "source": "base"
     },
     {
@@ -203,7 +203,7 @@
     },
     {
       "path": ".agents/skills/anneal-agent-directives/references/annealing-process.md",
-      "sha256": "d832fbfd6b53a21b75a1a6145d6a56d9695682f3ffb092adf8d5e34f3e05178f",
+      "sha256": "9070a4a8acdb746c040ffead25e10c30035f444fb9978dee2619fb361b5fc539",
       "source": "kernel-skill"
     },
     {
@@ -223,12 +223,12 @@
     },
     {
       "path": ".agents/skills/bootstrap-agentic-repository/references/runtime-compatibility.md",
-      "sha256": "1a96a7472fdeffd840da445c295c5e240a12ba156d8b7429b0a0b4cc800c1034",
+      "sha256": "63d79d1f92731abca23767f0e403400f9b7deb5397b81983c74e559b5732e856",
       "source": "kernel-skill"
     },
     {
       "path": ".agents/skills/bootstrap-agentic-repository/SKILL.md",
-      "sha256": "6a4e66f82e5dd62a22f0ee065edd7979e126f4721b1afcc25d72277bf7cb7839",
+      "sha256": "9e10926447ade762eea0d7e6424e7089082f398f979cab21391bf530b37d064e",
       "source": "kernel-skill"
     },
     {
@@ -278,7 +278,7 @@
     },
     {
       "path": ".agents/skills/curate-project-knowledge/SKILL.md",
-      "sha256": "10d80f4aa759c3135b6f4d4065982aecd7341b3306ce04244d4ca4f61ef598d3",
+      "sha256": "1ec30782d48c654d4042a707f99d2208f3c55e48b5824514744e49147c782b93",
       "source": "kernel-skill"
     },
     {
@@ -318,12 +318,12 @@
     },
     {
       "path": ".agents/skills/govern-development-task/references/decision-gates.md",
-      "sha256": "5b2295a749cabac6c6f31b0dfdf89a3fa5f12fd9c6a17ac51a8b6e6b91cd12f4",
+      "sha256": "75cfaf1629b8e07a47652aef1ff5a409d1e5baf90bd68141df8221542a0c886e",
       "source": "kernel-skill"
     },
     {
       "path": ".agents/skills/govern-development-task/SKILL.md",
-      "sha256": "8790aa0bad41e6a66c8af0ac0fe1589567663b7aeae5438a5ae9931bb55cbf03",
+      "sha256": "93c879d87a07ab9b23dff8d636a58a874ad5aaa28cef4dbc253b71d005053907",
       "source": "kernel-skill"
     },
     {
@@ -468,17 +468,17 @@
     },
     {
       "path": ".agents/workflows/knowledge-ingest.md",
-      "sha256": "980af5b33ad0622a1316fdbfec5dbf1aaaf78fefc148363ae6e8fb05b59211ca",
+      "sha256": "4450d257473bb26fa1b74412808b5ee99ae6cd52c7d874c57c8f4cc18cb06d51",
       "source": "base"
     },
     {
       "path": ".agents/workflows/knowledge-lint.md",
-      "sha256": "c6fa94f7169587cf7e5174e9dd466e1defdb321054280d1fb66da699d0a87a3f",
+      "sha256": "789e2d13bd401664eadf585f561e01cafb0fe1c668cdda329ff708c0e33f279c",
       "source": "base"
     },
     {
       "path": ".agents/workflows/task-lifecycle.md",
-      "sha256": "0def0314f1295045574635ad5970bfd6625fc37f519862f6ee6fd36a92754884",
+      "sha256": "eb65a48797f2a6b8c9e96379b06340f5215291fd5e8f64da782d3b0f5c627034",
       "source": "base"
     },
     {
@@ -583,7 +583,7 @@
     },
     {
       "path": ".cursor/rules/agentic-kernel.mdc",
-      "sha256": "aacc788261d7c3095ec2999e09f1f3f91a9f3416291438d830cbfe94da8582a0",
+      "sha256": "20221e21ffab296167273badf16101383bed8813ac05c34e480ee148d216ead6",
       "source": "cursor"
     },
     {
@@ -638,12 +638,12 @@
     },
     {
       "path": "AGENTS.md",
-      "sha256": "b4cd7c309e3827c1941218754da43b72a6db84645b248e9daea9f64bd102eca6",
+      "sha256": "95286599f58735b7a201c3fac84e89fa93773950136e44a45d06b3d44e2fea7c",
       "source": "base"
     },
     {
       "path": "CLAUDE.md",
-      "sha256": "16f92a658fb4475541ca05db707a54296a4804053d0c534d27623a978b9e003b",
+      "sha256": "a2b338597a6ded9b1f2b19c71bc5265a0ecdec2e5e54c932fb07c26878f07936",
       "source": "claude-code"
     },
     {
@@ -658,17 +658,17 @@
     },
     {
       "path": "docs/product/README.md",
-      "sha256": "db36e27a22dd226f017a1aa0297df5abc2a8561a7e52042b31e542c11db6fcab",
+      "sha256": "fff33e71e613bed9d788c5d493f31a749f14f8819a079368e5bd7d65eaa6a5d3",
       "source": "base"
     },
     {
       "path": "docs/raw/README.md",
-      "sha256": "bdc75f379347e047c0d055f929f6ded69bb2ab3551077c7bf7a6f8e63b84c3fb",
+      "sha256": "4b56fc45a9c1e5affcf114ffde1c66ede250e7cdb480a75d43fe015ee1385903",
       "source": "base"
     },
     {
       "path": "docs/specs/README.md",
-      "sha256": "92506dfc13a04a20e7a60499d366be2a93228d382de6bf11de07025e2d2aa915",
+      "sha256": "785147291449f7ef783006a253df3da60e359e7ad54691c77e991577ce071d89",
       "source": "base"
     },
     {
@@ -678,12 +678,12 @@
     },
     {
       "path": "docs/templates/annealing-proposal-template.md",
-      "sha256": "029014dc71e293f6ac0c5e87685c3733e4ec324269616143c9ac2d4d8c942b2c",
+      "sha256": "c18187b68fdda6ac518890ac36b6cb868202574c908d2c4c59814170fe3cfabf",
       "source": "base"
     },
     {
       "path": "docs/templates/prd-template.md",
-      "sha256": "82d70de6fbc209019985d6924dbe74103ff14768ee475ddafe9761459d1c4283",
+      "sha256": "6fe09d10c80e6fb5422da5cfa10a31e8f70be29bed948537a247b13b44f829da",
       "source": "base"
     },
     {
@@ -693,22 +693,22 @@
     },
     {
       "path": "docs/wiki/index.md",
-      "sha256": "4faccd69f9fe27323f840b371b092e4d73c8967c6f746e6a061b71a4178e0346",
+      "sha256": "e882cdaa40c13400349c897221061b9c3350053828b2f8221edfc6012d4afb7c",
       "source": "base"
     },
     {
       "path": "docs/wiki/log.md",
-      "sha256": "610a74509101b78c76ccf9ddf38b5473f59c0a5d76f564c64e721022653b3af5",
+      "sha256": "3cf24b839edd571793d379edba6ef9b343a748a077c5fd29af9c723eca177278",
       "source": "base"
     },
     {
       "path": "docs/wiki/open-questions.md",
-      "sha256": "bcddb5f3f8f59513f0d2430fc0353602de8fd3519c3d63ff1c9c5441294a40a5",
+      "sha256": "3cfd9752a24f365151e5897cb52a9ad42c6dfdfcac84a27512e7e104af3b218a",
       "source": "base"
     },
     {
       "path": "docs/wiki/overview.md",
-      "sha256": "de626d07d67f1e64c5b9406dca50ae2a3f3e8b8f3c6159af791f6abae38a1c3d",
+      "sha256": "d4c11fb8fe77dc435c94184c797e7ce719da7236fdbc6d6b15cfc0e433ad7960",
       "source": "base"
     },
     {
@@ -723,7 +723,7 @@
     },
     {
       "path": "THIRD_PARTY_NOTICES.md",
-      "sha256": "5526352e419b6fb5e14e7502e6c6562d9dd45a6523b2d2b13e661006cbacc916",
+      "sha256": "9a6cdf249141e22f4d03376c9a9d52f52bd04d607e327f14e362671f46819aea",
       "source": "base"
     }
   ]
