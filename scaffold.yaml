@@ -1,4 +1,6 @@
 version: 1
+enforcement: none
+profile: full
 compatibility:
   detection: assisted
   runtimes:

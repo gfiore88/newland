@@ -1,5 +1,6 @@
 {
   "schemaVersion": 1,
+  "kitVersion": "0.18.0",
   "runtimes": [
     "antigravity",
     "claude-code",
@@ -7,6 +8,8 @@
     "gemini-cli",
     "codex"
   ],
+  "enforcement": "none",
+  "profile": "full",
   "managedFiles": [
     {
       "path": ".agents/agents/code-reviewer.md",
@@ -34,23 +37,13 @@
       "source": "base"
     },
     {
-      "path": ".agents/agents/qa-test-engineer.md",
-      "sha256": "7740b3e01734ca4f9d67d28a74a580e2b14ab330ef1ef8950877b56956a8583c",
-      "source": "base"
-    },
-    {
       "path": ".agents/agents/run-evidence-analyst.md",
-      "sha256": "fa3ae2202e8ce7672468d9318b4d7bf2a43edf9561305c726160c96fd2adfcc6",
+      "sha256": "838bc4c46c758eb08cc7cb11c10b7bf1cc4ab1525a87dad37d456591c4e728a1",
       "source": "base"
     },
     {
       "path": ".agents/agents/security-auditor.md",
       "sha256": "66a3f68f1c691b600ddb44e88afb138e239d0572df37be84e1f9a427c887dd0a",
-      "source": "base"
-    },
-    {
-      "path": ".agents/agents/security-reviewer.md",
-      "sha256": "05fc2ef41580f4c969d37623ed6634d4187020a0da8e77cbc96b4b46c252768c",
       "source": "base"
     },
     {
@@ -140,7 +133,7 @@
     },
     {
       "path": ".agents/prompts/analyze-agent-run.prompt.md",
-      "sha256": "6156dfbf5154ff263094160e362df1e7a7908b0f3a41d1d1c146d1ba2cb9bf8e",
+      "sha256": "52e58d4b2de07e6d1f5be182c76ad4f1a94a098df1a3f7d92f19f6c44f7e5f7a",
       "source": "base"
     },
     {
@@ -185,7 +178,7 @@
     },
     {
       "path": ".agents/registry.md",
-      "sha256": "e2e55e2408ab9d23d8db2201d03ddabfbe26fb9f231b75f4fb8305e91a6ea5b7",
+      "sha256": "0c0b4c09932b44c49114dee61b1d12c6d030a01ff10cf900c51d1fb6356f226e",
       "source": "base"
     },
     {
@@ -210,12 +203,12 @@
     },
     {
       "path": ".agents/skills/anneal-agent-directives/references/annealing-process.md",
-      "sha256": "ffb6d17415fcea4eed3cc71ecdeb17c0eda996fa7da3175a5481543efb518110",
+      "sha256": "d832fbfd6b53a21b75a1a6145d6a56d9695682f3ffb092adf8d5e34f3e05178f",
       "source": "kernel-skill"
     },
     {
       "path": ".agents/skills/anneal-agent-directives/SKILL.md",
-      "sha256": "706cb944e00ab85a6d284b0fedc3b2f60a2c701e516e0ab5b086e0ab37d3f946",
+      "sha256": "815308b858cc8b8f368ab5abd972d5d8b59c11e5d174415c3246c7017dacb736",
       "source": "kernel-skill"
     },
     {
@@ -235,7 +228,7 @@
     },
     {
       "path": ".agents/skills/bootstrap-agentic-repository/SKILL.md",
-      "sha256": "64de63b71700ad059c179f58184b084d01271d40837a26df32089b78f720a59b",
+      "sha256": "b5db67e5453b8160be84049c93ec7b9fec9e508f60c1776a51ebf46a5b6d9553",
       "source": "kernel-skill"
     },
     {
@@ -245,7 +238,7 @@
     },
     {
       "path": ".agents/skills/ci-cd-and-automation/SKILL.md",
-      "sha256": "a6ed8ed56456b01ff8314c44eefc69897d9905ae4e06bb2b7036286efb79b5f0",
+      "sha256": "197e25b472e8713a9d4173523dcf79d87e9570cdbff80a5f9a8f570d2bf41ec2",
       "source": "kernel-skill"
     },
     {
@@ -285,7 +278,7 @@
     },
     {
       "path": ".agents/skills/curate-project-knowledge/SKILL.md",
-      "sha256": "30acb4c9de150476408b7d06069bbb1fd6c27a7db928032214bcc33d6d44e33d",
+      "sha256": "2c5b8ebff15d24ac6f06cd835317f61fab9d4d632d5681f27608f925638b1f5b",
       "source": "kernel-skill"
     },
     {
@@ -325,12 +318,12 @@
     },
     {
       "path": ".agents/skills/govern-development-task/references/decision-gates.md",
-      "sha256": "0f7dbcc4635161a9ce7ff9fb7222c57edad12dcdea36c0b34a8a399e17fdc98c",
+      "sha256": "68ea2eb6d8790e77cb2a7c9558be0b40ca92a860422176121eeeea338960640b",
       "source": "kernel-skill"
     },
     {
       "path": ".agents/skills/govern-development-task/SKILL.md",
-      "sha256": "6ec7138e4ca269d1763f2c7aca04a4ff3d0a37047c8bdeafbe787a249157e339",
+      "sha256": "59549a312917baeb51ec09d212bd6025b7f9e1a1623a39073aa9b6d8d9040c88",
       "source": "kernel-skill"
     },
     {
@@ -480,12 +473,12 @@
     },
     {
       "path": ".agents/workflows/knowledge-lint.md",
-      "sha256": "81b3997d8c546a2701ddc71a588afacf9d8f4116650a147e7dc23ae14e52be49",
+      "sha256": "93650bd4cc1e87e94a04d06b2b93d9b82678c400aca9d4e33976c95bfcc790b0",
       "source": "base"
     },
     {
       "path": ".agents/workflows/task-lifecycle.md",
-      "sha256": "91dfdb137783f2f6c22f84735afb1cc8165b33668eaf24e761aa2eac3d626de6",
+      "sha256": "9d400351dfb788698ce41b0558d4dcd890b40f13fd6b14f9bdfc0860d029e6a9",
       "source": "base"
     },
     {
@@ -514,11 +507,6 @@
       "source": "claude-code:generated-agent"
     },
     {
-      "path": ".claude/agents/qa-test-engineer.md",
-      "sha256": "d762bdddefc68a47696a5bf6ce4af883fc40b48cef3c41c8b362109d59928104",
-      "source": "claude-code:generated-agent"
-    },
-    {
       "path": ".claude/agents/run-evidence-analyst.md",
       "sha256": "b3d8e2cd561a2966b0ac5057cdd40bfa33f446a77b3fea2c0f2725b4592693c6",
       "source": "claude-code:generated-agent"
@@ -526,11 +514,6 @@
     {
       "path": ".claude/agents/security-auditor.md",
       "sha256": "5b78f10c270be2cdd700862e86a6dbe190ea3e7120847895c3be8da9e31d000b",
-      "source": "claude-code:generated-agent"
-    },
-    {
-      "path": ".claude/agents/security-reviewer.md",
-      "sha256": "dcb5026ff64e675cf19810591c6543a938353a98d2071cbc9bde0785186ea232",
       "source": "claude-code:generated-agent"
     },
     {
@@ -574,11 +557,6 @@
       "source": "codex:generated-agent"
     },
     {
-      "path": ".codex/agents/qa-test-engineer.toml",
-      "sha256": "b2e065f4a3701fa5d10b318212b4cb6176ce77373026b40cc2e3926a1a5cfae1",
-      "source": "codex:generated-agent"
-    },
-    {
       "path": ".codex/agents/run-evidence-analyst.toml",
       "sha256": "2f5204ce514529c5a6b11da7772129bf9577eea05d118a96505cf6f163c0a5dd",
       "source": "codex:generated-agent"
@@ -586,11 +564,6 @@
     {
       "path": ".codex/agents/security-auditor.toml",
       "sha256": "484b73b68062973f89cd5591bb955ac8346a8109149d5de05080d0ec55dfc3f0",
-      "source": "codex:generated-agent"
-    },
-    {
-      "path": ".codex/agents/security-reviewer.toml",
-      "sha256": "772211342636f9f4ac709938fd0472c934c1360d49fde8c58991104d6c58604b",
       "source": "codex:generated-agent"
     },
     {
@@ -639,11 +612,6 @@
       "source": "gemini-cli:generated-agent"
     },
     {
-      "path": ".gemini/agents/qa-test-engineer.md",
-      "sha256": "b45130050c0fb37c9e31181518e23762ee415ed4f06930f63a6abf48de85f3eb",
-      "source": "gemini-cli:generated-agent"
-    },
-    {
       "path": ".gemini/agents/run-evidence-analyst.md",
       "sha256": "cbfc49af2b70c820ff5049cf6d110d3388508d426a0c1517056953487a80610c",
       "source": "gemini-cli:generated-agent"
@@ -651,11 +619,6 @@
     {
       "path": ".gemini/agents/security-auditor.md",
       "sha256": "e8d771c1e540c286c862ad6828f4ace4d04c8b3aa44c972c3603d77c4710e951",
-      "source": "gemini-cli:generated-agent"
-    },
-    {
-      "path": ".gemini/agents/security-reviewer.md",
-      "sha256": "64ec2c32cf95be4d55b7935cb3808d54c6dddc093dcdcb8f2cad759bbc34e830",
       "source": "gemini-cli:generated-agent"
     },
     {
@@ -675,7 +638,7 @@
     },
     {
       "path": "AGENTS.md",
-      "sha256": "b88b76caaa04966fe2812cfbaa18a1c1507e43f9d27f02782ecf2931ba290168",
+      "sha256": "729505ee94db7be48817616ce55478cd0a8236c1b180e9c21e6afe02593d7834",
       "source": "base"
     },
     {
@@ -684,8 +647,13 @@
       "source": "claude-code"
     },
     {
+      "path": "docs/adr/gate.json",
+      "sha256": "627115f8f38b774a88f1365bc44ed2aeef61301989eab1cba502fceecb4fe780",
+      "source": "base"
+    },
+    {
       "path": "docs/adr/README.md",
-      "sha256": "3d407126c5b4c9f2b9e73c492c3745b7fb3c8f7a83c1c44476d81e0813af1781",
+      "sha256": "cb103ea4b7f1441f218001e23fed86757d3bd5a66c3e6f413c5d0fce88f1e0d1",
       "source": "base"
     },
     {
@@ -705,7 +673,7 @@
     },
     {
       "path": "docs/templates/adr-template.md",
-      "sha256": "dd3aa49f677cf465752dcd1ddde4fc7ef05fb5323002cd8bef8d86006b6a8a11",
+      "sha256": "c7957a782f1999c905be266ffc86d5baf0ab5abdf6fc0d8b5656048b68aeeb02",
       "source": "base"
     },
     {
@@ -720,27 +688,27 @@
     },
     {
       "path": "docs/templates/wiki-page-template.md",
-      "sha256": "d6e18ce4e1d8339cbc669566da31a99be34cb73a825ee003e5706b663e1f8d48",
+      "sha256": "069e1b70ce9fb37721f7cd6b8863e15001c9745d9d8e41acd64ef7f7c7bf965d",
       "source": "base"
     },
     {
       "path": "docs/wiki/index.md",
-      "sha256": "8e5db5c965db80f1c1af2b6f43284d1a8feb982e4bec0f080ce365f7bed6e839",
+      "sha256": "4faccd69f9fe27323f840b371b092e4d73c8967c6f746e6a061b71a4178e0346",
       "source": "base"
     },
     {
       "path": "docs/wiki/log.md",
-      "sha256": "97b3fc9fda65c66daceef6eeb53247778f8df7f342ea19ae2722acd176e390f7",
+      "sha256": "610a74509101b78c76ccf9ddf38b5473f59c0a5d76f564c64e721022653b3af5",
       "source": "base"
     },
     {
       "path": "docs/wiki/open-questions.md",
-      "sha256": "b78621100f54c85efff2eea192b8ba8daf75358db08b868a2d838c004bc753c0",
+      "sha256": "bcddb5f3f8f59513f0d2430fc0353602de8fd3519c3d63ff1c9c5441294a40a5",
       "source": "base"
     },
     {
       "path": "docs/wiki/overview.md",
-      "sha256": "4d8cca1cb8b74f1db219fef746cfe9b1f2a4fae982267156119cbed7a11e9c54",
+      "sha256": "de626d07d67f1e64c5b9406dca50ae2a3f3e8b8f3c6159af791f6abae38a1c3d",
       "source": "base"
     },
     {
@@ -750,7 +718,7 @@
     },
     {
       "path": "scaffold.yaml",
-      "sha256": "3c2ef40847e4650a6c83f1d8ee3b1de258a15ebd9bb407299e840911ebbfab59",
+      "sha256": "5a833dc6e9b4e96d0c47d2fd245de3a66771e429c61f94a52d1dae2344cdca5d",
       "source": "generated"
     },
     {
